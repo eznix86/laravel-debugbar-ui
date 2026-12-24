@@ -4,18 +4,31 @@ import {
   clampNames,
   keyNames,
   namesMax,
+  namesMin,
   placeTip,
   zoomedScroll,
 } from "~/tabs/timeline/layout-math.ts";
 
 describe("the width of the name column", () => {
   test.each([
-    [100, 600, 160],
-    [300.4, 600, 300],
-    [900, 600, 600],
-  ])("%f px with a limit of %i px becomes %i px", (width, max, expected) => {
-    expect(clampNames(width, max)).toBe(expected);
+    [100, 292],
+    [300.4, 300],
+    [900, 600],
+  ])("%f px between 292 px and 600 px becomes %i px", (width, expected) => {
+    expect(clampNames(width, { min: 292, max: 600 })).toBe(expected);
   });
+
+  test.each([
+    [1000, 292, 292],
+    [600, 292, 240],
+    [600, 400, 240],
+    [280, 292, 160],
+  ])(
+    "a timeline of %i px that starts at %i px at most is never under %i px",
+    (timeline, widest, expected) => {
+      expect(namesMin(timeline, widest)).toBe(expected);
+    },
+  );
 
   test("the limit is half of the timeline, and never under 160 px", () => {
     expect([namesMax(1000), namesMax(200)]).toEqual([500, 160]);
@@ -26,14 +39,14 @@ describe("the width of the name column", () => {
     ["ArrowLeft", 200, false, 184],
     ["ArrowRight", 200, true, 264],
     ["ArrowLeft", 200, true, 136],
-    ["Home", 300, false, 160],
+    ["Home", 300, false, 180],
     ["End", 300, false, 500],
   ])("%s at %i px (shift %s) asks for %i px", (key, current, wide, expected) => {
-    expect(keyNames(key, current, 500, wide)).toBe(expected);
+    expect(keyNames(key, current, { min: 180, max: 500 }, wide)).toBe(expected);
   });
 
   test("another key asks for nothing", () => {
-    expect(keyNames("a", 200, 500, false)).toBeNull();
+    expect(keyNames("a", 200, { min: 180, max: 500 }, false)).toBeNull();
   });
 });
 

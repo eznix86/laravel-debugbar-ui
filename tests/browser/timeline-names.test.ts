@@ -14,14 +14,17 @@ afterEach(closeAll);
 
 type Window_ = Window & typeof globalThis & { __stale?: boolean };
 
-describe.each([160, 292])("a name column of %ipx", (names) => {
+describe.each([
+  { names: 160, saved: { dock: "right", width: 280 } },
+  { names: 292, saved: {} },
+])("a name column of $names px", ({ saved }) => {
   const queryRows = (root: ShadowRoot) =>
     [...root.querySelectorAll<HTMLElement>(".dbb-tl-row[data-row]")].filter(
       (row) => row.querySelector(".dbb-tl-name")?.textContent === "Query",
     );
 
   test("cuts the SQL of a query with an ellipsis", async () => {
-    const opened = await showTimeline(false, "rust/orders", { timelineNames: names });
+    const opened = await showTimeline(false, "rust/orders", saved);
 
     const details = queryRows(shadow(opened)).map((row) => row.querySelector(".dbb-tl-detail")!);
 
@@ -35,7 +38,7 @@ describe.each([160, 292])("a name column of %ipx", (names) => {
   });
 
   test("keeps the type label of a query whole", async () => {
-    const opened = await showTimeline(false, "rust/orders", { timelineNames: names });
+    const opened = await showTimeline(false, "rust/orders", saved);
 
     const labels = queryRows(shadow(opened)).map(
       (row) => row.querySelector(".dbb-tl-name") as HTMLElement,
@@ -54,7 +57,7 @@ describe.each([160, 292])("a name column of %ipx", (names) => {
   });
 
   test("never reaches the bars", async () => {
-    const opened = await showTimeline(false, "rust/orders", { timelineNames: names });
+    const opened = await showTimeline(false, "rust/orders", saved);
 
     const reaching = timelineRows(opened).filter(
       (row) =>

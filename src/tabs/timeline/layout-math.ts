@@ -1,15 +1,25 @@
-export const namesMin = 160;
+const narrowest = 160;
 
 const keyStep: Record<string, number> = { ArrowLeft: -16, ArrowRight: 16 };
 
 export const namesMax = (timelineWidth: number): number =>
-  Math.max(namesMin, Math.floor(timelineWidth / 2));
+  Math.max(narrowest, Math.floor(timelineWidth / 2));
 
-export const clampNames = (width: number, max: number): number =>
-  Math.round(Math.min(Math.max(width, namesMin), max));
+export const namesMin = (timelineWidth: number, widest: number): number =>
+  Math.round(Math.max(narrowest, Math.min(timelineWidth * 0.4, widest)));
 
-export function keyNames(key: string, current: number, max: number, wide: boolean): number | null {
-  if (key === "Home") return namesMin;
+export type NamesRange = { min: number; max: number };
+
+export const clampNames = (width: number, { min, max }: NamesRange): number =>
+  Math.round(Math.min(Math.max(width, min), max));
+
+export function keyNames(
+  key: string,
+  current: number,
+  { min, max }: NamesRange,
+  wide: boolean,
+): number | null {
+  if (key === "Home") return min;
   if (key === "End") return max;
   const step = keyStep[key];
   return step === undefined ? null : current + step * (wide ? 4 : 1);

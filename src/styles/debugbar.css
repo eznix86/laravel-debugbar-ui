@@ -787,11 +787,8 @@
 #laravel-debugbar .dbb-tl-scroll {
   --dbb-tl-start: 12px;
   --dbb-tl-names-max: 292px;
-  --dbb-tl-names: clamp(
-    160px,
-    var(--dbb-tl-drag, clamp(160px, 40cqw, var(--dbb-tl-names-max))),
-    max(160px, 50cqw)
-  );
+  --dbb-tl-base: clamp(160px, 40cqw, var(--dbb-tl-names-max));
+  --dbb-tl-names: clamp(var(--dbb-tl-base), var(--dbb-tl-drag, 0px), max(160px, 50cqw));
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
@@ -806,7 +803,7 @@
   align-items: stretch;
   width: calc(
     var(--dbb-tl-names) + var(--dbb-tl-start) + 68px +
-      max(420px, 100cqw - var(--dbb-tl-names) - var(--dbb-tl-start) - 68px) * var(--dbb-tl-zoom)
+      max(420px, 100cqw - var(--dbb-tl-base) - var(--dbb-tl-start) - 68px) * var(--dbb-tl-zoom)
   );
   border-bottom: 1px solid var(--dbb-rule);
   outline-offset: -2px;
@@ -1053,7 +1050,7 @@
   display: flex;
   align-items: center;
   height: 28px;
-  background: linear-gradient(to right, var(--dbb-rule) 1px, transparent 1px) 0 0 /
+  background: linear-gradient(to left, var(--dbb-rule) 1px, transparent 1px) 0 0 /
     var(--dbb-tl-tick) 100%;
 }
 
