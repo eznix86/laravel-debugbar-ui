@@ -2521,11 +2521,6 @@
   color-scheme: dark;
 }
 
-html.dbb-picking,
-html.dbb-picking :not(laravel-debugbar) {
-  cursor: crosshair !important;
-}
-
 #dbb-annotations .dbb-outline {
   position: fixed;
   box-sizing: border-box;

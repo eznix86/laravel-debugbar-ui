@@ -26,7 +26,6 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   server: { port: 5199, strictPort: true },
   build: {
-    cssCodeSplit: false,
     sourcemap: false,
     minify: true,
     copyPublicDir: false,
@@ -35,7 +34,6 @@ export default defineConfig({
       output: {
         format: "iife",
         entryFileNames: "debugbar.js",
-        assetFileNames: "debugbar[extname]",
       },
     },
   },

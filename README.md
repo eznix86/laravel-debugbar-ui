@@ -1,77 +1,123 @@
-# laravel-debugbar-ui
+# Laravel Debugbar UI
 
-One debugbar script and one stylesheet for the Rust and Go packages. It runs without a backend.
+The interface of the debug bars for [Laravel for Rust](https://github.com/eznix86/laravel-rust-debugbar) and [Laravel for Go](https://github.com/eznix86/laravel-go-debugbar), built once as one file: `debugbar.js`.
 
-## Run
+![The Queries tab, with 500 queries shown as a few groups](docs/queries.png)
 
-Use Bun 1.5 through mise. There is no global `vp`.
+Installing a debug bar in your app? Use one of the two packages above. This repository is for working on the bar itself.
+
+- **One file.** The script carries its own CSS. There is nothing else to load.
+- **Isolated.** The bar lives in a shadow root, so the page and the bar cannot change each other's look.
+- **No backend needed.** The dev page runs on saved records and a fake API.
+
+![The Timeline tab, with an AI agent run, its model calls and its tools](docs/timeline.png)
+
+## Quick start
+
+You need [mise](https://mise.jdx.dev), which installs Bun, and Google Chrome for the tests.
 
 ```sh
+mise install
 mise x -- bun install
 mise x -- bun run dev
 ```
 
-Open http://localhost:5199. The port is fixed. The command fails if the port is taken.
+Open http://localhost:5199/?record=many-queries.
 
-## Build, check, test
+| Command                   | What it does                                               |
+| ------------------------- | ---------------------------------------------------------- |
+| `mise x -- bun run dev`   | Starts the dev page on port 5199.                          |
+| `mise x -- bun run check` | Checks format, lint rules and types.                       |
+| `mise x -- bun run test`  | Builds, then runs every test.                              |
+| `mise x -- bun run build` | Writes `dist/debugbar.js`.                                 |
+| `mise x -- bun run all`   | Runs check, build and tests. Run it before a pull request. |
 
-```sh
-mise x -- bun run build
-mise x -- bun run check
-mise x -- bun run test
-mise x -- bun run all
-```
+## Dev page
 
-The build writes exactly two files: `dist/debugbar.js` and `dist/debugbar.css`.
-The tests need Google Chrome. They start their own server and do not use port 5199.
+The menu at the top of the page changes the URL, so you can share or reload any state.
 
-## Dev page states
+| Parameter  | Values                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------- |
+| `record`   | `rust/orders`, `go/orders`, `ai`, `empty`, `failed`, `hostile`, `many-queries` and more |
+| `page`     | The page around the bar: `plain`, `reset`, `aggressive`, `dark`                         |
+| `api`      | `ok`, `slow`, `failing`                                                                 |
+| `language` | `rust` or `go`, for code colors                                                         |
+| `bar`      | `off` shows the page without the bar                                                    |
 
-The state is in the URL: `/?record=ai&page=aggressive&api=slow`.
+## Use it in a package
 
-| Parameter  | Values                                                                            |
-| ---------- | --------------------------------------------------------------------------------- |
-| `record`   | `rust/orders`, `go/demo`, `ai`, `empty`, `failed`, `hostile`, `many-queries`, ... |
-| `page`     | `plain`, `reset`, `aggressive`, `dark`                                            |
-| `api`      | `ok`, `slow`, `failing`                                                           |
-| `language` | `rust` or `go`: sets the language the page sends. Optional.                       |
-| `bar`      | `off`: shows the host page without the bar. Optional.                             |
-| `css`      | `missing`: the stylesheet link fails to load. Optional.                           |
-
-Saving, resolving and deleting an annotation works in memory.
-The dev code is in `src/dev` and is never part of `dist`.
-
-## Fixtures
-
-`fixtures/rust` and `fixtures/go` hold records saved from the example apps, cleaned of private data.
-`fixtures/synthetic` holds records written by hand. A test fails when a fixture holds a home path,
-a password hash or an email that is not on example.com.
-
-## Use in a package
-
-Copy `dist/debugbar.js` and `dist/debugbar.css` into the package assets.
-The page loads them as before:
+Download `debugbar.js` from a [release](https://github.com/eznix86/laravel-debugbar-ui/releases), serve it, and add this to the page:
 
 ```html
-<link rel="stylesheet" href="debugbar.css" />
 <script>
-  window.__debugbar = { id, editor, root, prefix, stacked, features, language: "rust" };
+  window.__debugbar = { id: 42, prefix: "/_debugbar", language: "rust" };
 </script>
-<script src="debugbar.js" defer></script>
+<script src="/_debugbar/debugbar.js" defer></script>
 ```
 
-`language` is `rust` or `go`. When it is missing, the bar uses neutral code colors.
+| Field      | What it is                                                          |
+| ---------- | ------------------------------------------------------------------- |
+| `id`       | The record of this page.                                            |
+| `prefix`   | The path of the endpoints below. Default: `/_debugbar`.             |
+| `language` | `rust` or `go`. Without it, code has neutral colors.                |
+| `editor`   | The editor that file links open, such as `vscode`.                  |
+| `root`     | The path of the project on the developer's machine, for file links. |
+| `stacked`  | The records of the redirects that led to this page.                 |
+| `features` | What the package supports. See below.                               |
 
-## How the bar is built
+### Features
 
-The bar lives in a `<laravel-debugbar>` element with an open shadow root, so page CSS cannot change it.
-The script finds the page link to `debugbar.css`, puts a link with the same `href` in the shadow root,
-and shows the bar when both have loaded. If the stylesheet fails, the bar still appears.
-The `html.dbb-picking` rule works from the page link.
+A package can leave out what it does not support yet. The bar then hides it.
 
-The whole bar is Preact: the frame, the request menu, the settings screen, the annotation layer (picking, note popup, pins) and every tab (Request, Queries, Timeline, Exceptions, Inertia, Custom, Session, Config, Logs, Messages, Views, AI, Annotations, and the activity tabs Cache, Redis, Mail, HTTP, Notifications, Broadcasts).
-Loading new requests (`src/tracking.ts`), the history (`src/history.ts`) and the annotations (`src/annotations`) are plain TypeScript on the same store (`src/store`).
-Copy buttons use `src/copy-text.ts`: the clipboard when the page has one, else a temporary field in the shadow root and the copy command. This also works on a plain `http://` page.
-The stylesheet is `src/styles/debugbar.css`.
-Imports of our own code use `~/` for `src`, `~fixtures/` and `~tests/` for those folders, also in the same folder. `vp check` fails on a `./` or `../` import.
-Component tests sit beside the component (`*.test.tsx`), logic tests beside the logic (`*.test.ts`).
+| Feature            | Default | What it shows                         |
+| ------------------ | ------- | ------------------------------------- |
+| `logs`             | `true`  | The Logs tab.                         |
+| `config`           | `true`  | The Config tab.                       |
+| `explain`          | `true`  | The Explain button on a query.        |
+| `query_result`     | `true`  | The Run button on a query.            |
+| `timeline_queries` | `false` | A timeline row for each query.        |
+| `annotations`      | `false` | Notes pinned to elements of the page. |
+
+### Endpoints
+
+All paths start with `prefix`. Requests that change something send the `XSRF-TOKEN` cookie back in the `X-XSRF-TOKEN` header.
+
+| Endpoint                                     | Used for                                        |
+| -------------------------------------------- | ----------------------------------------------- |
+| `GET /requests`                              | The history, and new requests, every 2 seconds. |
+| `DELETE /requests`                           | Clear the history.                              |
+| `GET /requests/{id}`                         | One record.                                     |
+| `GET /requests/{id}/queries/{index}/explain` | The plan of a query.                            |
+| `GET /requests/{id}/queries/{index}/result`  | The rows of a query.                            |
+| `GET /logs`, `GET /config`                   | The Logs and Config tabs.                       |
+| `DELETE /cache?key=&store=`                  | Forget a cache key.                             |
+| `GET` and `POST /annotations`                | List and add notes.                             |
+| `PATCH` and `DELETE /annotations/{id}`       | Change and delete a note.                       |
+
+The bar also follows the page's own `fetch` and XHR calls. Send the record id in the `X-Debugbar-Id` response header. The shape of a record is in [`src/types/record.ts`](src/types/record.ts).
+
+## Find your way in the code
+
+| Folder        | What is in it                                                       |
+| ------------- | ------------------------------------------------------------------- |
+| `src/tabs`    | One folder per tab.                                                 |
+| `src/layouts` | The frame, the request menu, the settings and the annotation layer. |
+| `src/ui`      | Small shared components.                                            |
+| `src/store`   | The state of the bar.                                               |
+| `src/dev`     | The dev page and its fake API. Never part of the build.             |
+| `fixtures`    | Records from the example apps, and records written by hand.         |
+
+- Tests sit beside the file they test. Tests of the whole bar are in `tests`.
+- Imports start with `~/`, `~fixtures/` or `~tests/`, never `./` or `../`.
+- Fixtures hold no private data. A test fails on a home path, a password hash or a real email address.
+
+## Release
+
+1. Change the version with `mise x -- bun pm version <version> --no-git-tag-version`, and merge it.
+2. Push the tag `v<version>`.
+
+GitHub Actions runs every check, then publishes the release with `debugbar.js` and its checksum, `debugbar.js.sha256`.
+
+## License
+
+[MIT](LICENSE)

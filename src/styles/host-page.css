@@ -1,0 +1,4 @@
+html.dbb-picking,
+html.dbb-picking :not(laravel-debugbar) {
+  cursor: crosshair !important;
+}

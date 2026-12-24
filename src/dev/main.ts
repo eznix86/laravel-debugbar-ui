@@ -37,13 +37,4 @@ document.body.insertAdjacentHTML(
 const boot = installFakeApi(record, api);
 const language = params.get("language");
 if (language) Object.assign(boot, { language });
-if (params.get("bar") !== "off") {
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href =
-    params.get("css") === "missing"
-      ? "http://127.0.0.1:1/debugbar.css"
-      : "/src/styles/debugbar.css?direct";
-  document.head.append(link);
-  void start();
-}
+if (params.get("bar") !== "off") void start();
