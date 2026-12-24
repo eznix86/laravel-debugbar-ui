@@ -55,6 +55,20 @@ export const icons = {
     '<path d="M11 3c.8 4.500 3.5 7.200 8 8-4.500.800-7.200 3.500-8 8-.800-4.500-3.500-7.200-8-8 4.500-.800 7.200-3.500 8-8zM19 3v4M17 5h4"/>',
     12,
   ),
+  "kind-embeddings": svg(
+    '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="9" cy="18" r="2"/><path d="m8 6.200 8 1.600M7 8l1.200 8M16.800 9.600l-6.200 6.800"/>',
+    12,
+  ),
+  "kind-classification": svg(
+    '<path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.500" cy="8.500" r="1"/>',
+    12,
+  ),
+  "kind-image": svg(
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="m3 17 5-4 4 3 3-2 6 4"/>',
+    12,
+  ),
+  "kind-audio": svg('<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>', 12),
+  "kind-transcription": svg('<path d="M4 5h16M4 10h10M4 15h16M4 20h8"/>', 12),
   "kind-middleware": svg('<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>', 12),
   "kind-handler": svg('<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>', 12),
   "kind-tool": svg(

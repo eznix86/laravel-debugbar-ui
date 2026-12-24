@@ -36,6 +36,19 @@ export type AiUsage = {
   reasoning_tokens: number;
 };
 
+export type AiDetails = {
+  inputs?: number;
+  dimensions?: number;
+  cache_hits?: number;
+  cache_misses?: number;
+  questions?: number;
+  images?: number;
+  mime_type?: string;
+  bytes?: number;
+  segments?: number;
+  audio_seconds?: number;
+};
+
 export type AiSpan = {
   kind: string;
   name: string;
@@ -45,6 +58,7 @@ export type AiSpan = {
   duration_ms?: number | null;
   parent?: number | null;
   usage?: AiUsage | null;
+  details?: AiDetails | null;
   finish_reason?: string | null;
   error?: string | null;
   failovers?: string[];

@@ -28,5 +28,13 @@ export const tokenCount = (value: number): string =>
       ? `${(value / 1000).toFixed(1)}K`
       : String(value);
 
+export function audioLength(seconds: number): string {
+  const whole = Math.round(seconds);
+  const minutes = Math.floor(whole / 60);
+  const rest = whole % 60;
+  if (minutes === 0) return `${rest}s`;
+  return `${minutes}m ${String(rest).padStart(2, "0")}s`;
+}
+
 export const dotted = (...names: (string | null | undefined)[]): string =>
   names.filter(Boolean).join(" · ");

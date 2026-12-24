@@ -4,6 +4,7 @@ import { render } from "vitest-browser-preact";
 
 import { TimelineTab } from "~/tabs/timeline/timeline.tsx";
 import { aQuery, aRecord, barWith } from "~/testing/bar.tsx";
+import { aSpan } from "~/testing/ai.ts";
 import type { DebugRecord } from "~/types/record.ts";
 
 const record = (extra: Partial<DebugRecord> = {}) =>
@@ -149,5 +150,26 @@ describe("the Timeline tab", () => {
     const { screen } = await show({ phases: [], measures: [] });
 
     await expect.element(screen.getByText("No measures or timed activity.")).toBeVisible();
+  });
+});
+
+describe("the timeline with media calls", () => {
+  const media = ["embeddings", "classification", "image", "audio", "transcription"].map(
+    (kind, index) => aSpan({ kind, name: `Call ${kind}`, start_ms: index * 10, duration_ms: 5 }),
+  );
+
+  test("the legend lists the model once for all the media kinds", async () => {
+    const { screen } = await show({ ai: media });
+
+    const legend = screen.container.querySelectorAll(".dbb-tl-legend .is-model");
+
+    expect(legend.length).toBe(1);
+  });
+
+  test("each media row has an icon named after its kind", async () => {
+    const { screen } = await show({ ai: media });
+
+    await expect.element(screen.getByTitle("Transcription")).toBeInTheDocument();
+    await expect.element(screen.getByTitle("Embeddings")).toBeInTheDocument();
   });
 });

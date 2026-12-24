@@ -50,8 +50,8 @@ describe("an AI entry", () => {
     await expect.element(screen.getByRole("cell", { name: /answer/ })).toBeVisible();
   });
 
-  test("names a media span by its own name", async () => {
-    const spans = [aSpan({ kind: "image", name: "Cover image" })];
+  test("names a span of an unknown kind by its own name", async () => {
+    const spans = [aSpan({ kind: "video", name: "Cover image" })];
 
     const screen = await render(<AiEntry spans={spans} index={0} />);
 
@@ -66,5 +66,65 @@ describe("an AI entry", () => {
     expect(screen.container.querySelector("header")?.textContent).toBe(
       "Agentdemo-modellocal · demo-model",
     );
+  });
+});
+
+describe("an AI entry for media", () => {
+  test.each([
+    ["embeddings", "Embeddings"],
+    ["classification", "Classification"],
+    ["image", "Image"],
+    ["audio", "Audio"],
+    ["transcription", "Transcription"],
+  ])("a %s call has the icon named %s", async (kind, name) => {
+    const spans = [aSpan({ kind, name: "Job" })];
+
+    const screen = await render(<AiEntry spans={spans} index={0} />);
+
+    expect(screen.container.querySelector(".dbb-tl-icon")?.getAttribute("title")).toBe(name);
+  });
+
+  test("each media kind draws a different icon", async () => {
+    const kinds = ["embeddings", "classification", "image", "audio", "transcription", "model"];
+    const drawn: string[] = [];
+
+    for (const kind of kinds) {
+      const screen = await render(<AiEntry spans={[aSpan({ kind })]} index={0} />);
+      drawn.push(screen.container.querySelector(".dbb-tl-icon svg")!.innerHTML);
+      await screen.unmount();
+    }
+
+    expect(new Set(drawn).size).toBe(kinds.length);
+  });
+
+  test("an unknown kind keeps the model icon", async () => {
+    const unknown = await render(<AiEntry spans={[aSpan({ kind: "video" })]} index={0} />);
+    const model = await render(<AiEntry spans={[aSpan({ kind: "model" })]} index={0} />);
+
+    expect(unknown.container.querySelector(".dbb-tl-icon svg")?.innerHTML).toBe(
+      model.container.querySelector(".dbb-tl-icon svg")?.innerHTML,
+    );
+  });
+
+  test("media icons keep the colour of the model", async () => {
+    const screen = await render(
+      <AiEntry
+        spans={[aSpan({ kind: "audio", details: { mime_type: "audio/mpeg" } })]}
+        index={0}
+      />,
+    );
+
+    expect(screen.container.querySelector(".dbb-tl-icon")?.classList.contains("is-model")).toBe(
+      true,
+    );
+  });
+
+  test("shows the details of the call", async () => {
+    const spans = [aSpan({ kind: "embeddings", details: { inputs: 12, dimensions: 1536 } })];
+
+    const screen = await render(<AiEntry spans={spans} index={0} />);
+
+    await expect.element(screen.getByText("Dimensions")).toBeVisible();
+    await expect.element(screen.getByText("1536")).toBeVisible();
   });
 });

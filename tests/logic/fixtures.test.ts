@@ -17,7 +17,7 @@ describe("fixtures", () => {
   test("the fixtures are found", () => {
     const count = Object.keys(files).length;
 
-    expect(count).toBe(20);
+    expect(count).toBe(21);
   });
 
   test.each(Object.entries(files))("%s has valid JSON", (_path, text) => {

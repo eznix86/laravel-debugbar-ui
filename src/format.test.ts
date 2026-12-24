@@ -1,6 +1,15 @@
 import { describe, expect, test } from "vite-plus/test";
 
-import { dotted, megabytes, ms, size, statusClass, statusOf, tokenCount } from "~/format.ts";
+import {
+  audioLength,
+  dotted,
+  megabytes,
+  ms,
+  size,
+  statusClass,
+  statusOf,
+  tokenCount,
+} from "~/format.ts";
 
 describe("format", () => {
   test.each([
@@ -65,5 +74,15 @@ describe("format", () => {
 
   test("joins names with a dot and leaves out the empty ones", () => {
     expect(dotted("local", "", undefined, "demo")).toBe("local · demo");
+  });
+
+  test.each([
+    [0, "0s"],
+    [45, "45s"],
+    [65, "1m 05s"],
+    [3600, "60m 00s"],
+    [59.6, "1m 00s"],
+  ])("%d audio seconds read %s", (seconds, text) => {
+    expect(audioLength(seconds)).toBe(text);
   });
 });
