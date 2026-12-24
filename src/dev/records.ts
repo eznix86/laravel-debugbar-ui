@@ -67,6 +67,13 @@ function load(): Record<string, Entry> {
     record: mixedQueries(base),
     features: fullFeatures,
   };
+  const old = structuredClone(entries["rust/demo"].record);
+  delete old.phases;
+  entries["old-record"] = {
+    language: undefined,
+    record: { ...old, id: old.id + 1 },
+    features: fullFeatures,
+  };
   return entries;
 }
 
