@@ -1,26 +1,11 @@
 import { afterEach, describe, expect, test } from "vite-plus/test";
 
-import { closeAll, open, type Opened } from "~tests/browser/open.ts";
+import { addNote, pickTheOrderLink } from "~tests/browser/annotate.ts";
+import { closeAll, open } from "~tests/browser/open.ts";
 
 afterEach(closeAll);
 
 const hosts = ["plain", "aggressive"] as const;
-
-async function pickTheOrderLink(opened: Opened) {
-  await opened.bar.getByRole("button", { name: "Annotate" }).click();
-  await expect
-    .poll(() => opened.document.documentElement.classList.contains("dbb-picking"))
-    .toBe(true);
-  await opened.bar.getByRole("link", { name: "Order list" }).click({ force: true });
-  await expect.element(opened.bar.getByRole("dialog", { name: "Annotation" })).toBeVisible();
-}
-
-async function addNote(opened: Opened, text: string) {
-  await pickTheOrderLink(opened);
-  await opened.bar.getByRole("textbox", { name: "Note" }).fill(text);
-  await opened.bar.getByRole("button", { name: "Save" }).click();
-  await expect.element(opened.bar.getByRole("dialog")).not.toBeInTheDocument();
-}
 
 describe.each(hosts)("annotating on the %s page", (page) => {
   test("the note popup opens below the picked element and inside the window", async () => {
