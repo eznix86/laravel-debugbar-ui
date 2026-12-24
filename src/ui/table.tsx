@@ -1,4 +1,4 @@
-import type { ComponentChildren, HTMLAttributes } from "preact";
+import type { ComponentChildren, HTMLAttributes, TdHTMLAttributes } from "preact";
 import { classes } from "~/ui/classes.ts";
 
 type TableProps = Omit<HTMLAttributes<HTMLTableElement>, "class"> & {
@@ -39,7 +39,7 @@ function Row({ class: className, children, ...rest }: RowProps) {
   );
 }
 
-type CellProps = Omit<HTMLAttributes<HTMLTableCellElement>, "class"> & {
+type CellProps = Omit<TdHTMLAttributes<HTMLTableCellElement>, "class"> & {
   variant?: "default" | "time";
   class?: string;
   children?: ComponentChildren;

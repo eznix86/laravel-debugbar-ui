@@ -5,8 +5,8 @@ import { aiMediaKinds, timelineKinds } from "~/tabs/kinds.ts";
 import { useExternal, type External } from "~/tabs/timeline/external.ts";
 import { percent, selfTime, type FlatRow } from "~/tabs/timeline/tree.ts";
 import { classes } from "~/ui/classes.ts";
-import { Icon } from "~/ui/icon.tsx";
 import { KindIcon } from "~/ui/kind-icon.tsx";
+import { TreeLines } from "~/ui/tree-lines.tsx";
 import { useStore } from "~/use-store.ts";
 
 type Props = {
@@ -55,23 +55,7 @@ export function TimelineRow({ row, total, slowest, inLabel }: Props) {
       data-row={key}
     >
       <span class="dbb-tl-label">
-        <span class="dbb-tl-tree">
-          {lines.map((line, index) => (
-            <span key={index} class={classes("dbb-tl-guide", line)} />
-          ))}
-          <span class={classes("dbb-tl-slot", children.length > 0 && open && "is-open")}>
-            {children.length > 0 && (
-              <button
-                type="button"
-                class="dbb-tl-toggle"
-                aria-expanded={open}
-                aria-label={`${open ? "Collapse" : "Expand"} ${item.label}`}
-              >
-                <Icon name={open ? "down" : "right"} />
-              </button>
-            )}
-          </span>
-        </span>
+        <TreeLines lines={lines} parent={children.length > 0} open={open} label={item.label} />
         <KindIcon kind={item.kind} icon={mediaKind} name={iconName ?? item.label} />
         {item.chips && (
           <>

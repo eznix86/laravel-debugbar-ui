@@ -77,7 +77,7 @@ describe("the tab view", () => {
 
     const screen = await render(<TabView tab="ai" />, { wrapper });
 
-    await expect.element(screen.getByText("LLM calls")).toBeVisible();
+    await expect.element(screen.getByText("10ms", { exact: true }).first()).toBeVisible();
     await expect.element(screen.getByText("HelpAgent")).toBeVisible();
   });
 

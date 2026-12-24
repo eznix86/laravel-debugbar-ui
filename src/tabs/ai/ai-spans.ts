@@ -1,6 +1,7 @@
 import { audioLength, dotted, ms, size, tokenCount } from "~/format.ts";
 import { covered } from "~/tabs/covered.ts";
 import { aiMediaKinds } from "~/tabs/kinds.ts";
+import type { TreeNode } from "~/tabs/timeline/tree.ts";
 import type { AiDetails, AiSpan, AiUsage, DebugRecord } from "~/types/record.ts";
 
 export type AiKind = "agent" | "model" | "tool";
@@ -40,11 +41,13 @@ export function aiUsage(spans: AiSpan[], index: number): AiUsage | null | undefi
     (child) => child.parent === index && child.kind === "model" && child.usage,
   );
   if (!calls.length) return null;
-  const sum = (key: keyof AiUsage) => calls.reduce((total, call) => total + call.usage![key], 0);
+  const sum = (key: keyof AiUsage) =>
+    calls.reduce((total, call) => total + (call.usage![key] ?? 0), 0);
   return {
     input_tokens: sum("input_tokens"),
     output_tokens: sum("output_tokens"),
     cached_tokens: sum("cached_tokens"),
+    cache_write_tokens: sum("cache_write_tokens"),
     reasoning_tokens: sum("reasoning_tokens"),
   };
 }
@@ -88,6 +91,7 @@ function aiParams(
     ["Input tokens", usage?.input_tokens],
     ["Output tokens", usage?.output_tokens],
     ["Cached tokens", usage?.cached_tokens || null],
+    ["Tokens written to cache", usage?.cache_write_tokens || null],
     ["Reasoning tokens", usage?.reasoning_tokens || null],
     ...aiDetails(span.details),
     ["Finish reason", finish],
@@ -128,40 +132,66 @@ export function aiItems(record: Pick<DebugRecord, "ai">): AiTimelineItem[] {
   return items;
 }
 
-export function aiSummary(spans: AiSpan[]): [string, string | number][] {
+export type AiSummary = { facts: string[]; errors: number };
+
+const counted = (value: number, one: string): string => `${value} ${one}${value === 1 ? "" : "s"}`;
+
+export function aiSummary(spans: AiSpan[]): AiSummary {
   const failedRun = (span: AiSpan, index: number) =>
     span.kind === "agent" && spans.some((child) => child.parent === index && child.error);
-  const counted = spans.map((span, index) =>
-    span.kind === "agent" || aiMedia(span) ? totalTokens(aiUsage(spans, index)) : 0,
+  const tokens = spans.reduce(
+    (total, span, index) =>
+      span.kind === "agent" || aiMedia(span) ? total + totalTokens(aiUsage(spans, index)) : total,
+    0,
   );
-  return [
-    ["Duration", ms(covered(spans))],
-    ["Tokens", tokenCount(counted.reduce((total, value) => total + value, 0))],
-    ["LLM calls", spans.filter((span) => span.kind === "model").length],
-    ["Tool calls", spans.filter((span) => span.kind === "tool").length],
-    ["Errors", spans.filter((span, index) => span.error && !failedRun(span, index)).length],
-  ];
+  const models = spans.filter((span) => span.kind === "model").length;
+  const tools = spans.filter((span) => span.kind === "tool").length;
+  return {
+    facts: [
+      ms(covered(spans)),
+      tokens > 0 && `${tokenCount(tokens)} tokens`,
+      models > 0 && counted(models, "model call"),
+      tools > 0 && counted(tools, "tool call"),
+    ].filter((fact) => fact !== false),
+    errors: spans.filter((span, index) => span.error && !failedRun(span, index)).length,
+  };
 }
 
-export function aiEntryFacts(spans: AiSpan[], index: number): [string, string | number][] {
-  const span = spans[index];
+export function aiTree(spans: AiSpan[]): TreeNode<AiSpan>[] {
+  const nodes = spans.map((item, index): TreeNode<AiSpan> => ({ item, index, children: [] }));
+  const roots: TreeNode<AiSpan>[] = [];
+  for (const node of nodes) {
+    const siblings = node.item.parent == null ? roots : nodes[node.item.parent]?.children;
+    (siblings ?? roots).push(node);
+  }
+  const byStart = (a: TreeNode<AiSpan>, b: TreeNode<AiSpan>) => a.item.start_ms - b.item.start_ms;
+  for (const node of nodes) node.children.sort(byStart);
+  return roots.sort(byStart);
+}
+
+export function aiNotes(spans: AiSpan[], index: number): string {
+  const { details, failovers, approvals } = spans[index];
   const usage = aiUsage(spans, index);
-  const caller = span.parent == null ? undefined : spans[span.parent];
-  const facts: [string, string | number | null | undefined][] = [
-    ["Input", usage?.input_tokens],
-    ["Output", usage?.output_tokens],
-    ["Cached", usage?.cached_tokens || null],
-    ["Reasoning", usage?.reasoning_tokens || null],
-    ...aiDetails(span.details),
-    ["Finish", aiFinish(spans, index)],
-    ["Called by tool", caller?.name],
-    ["Failover", (span.failovers ?? []).join("; ") || null],
-    ["Waiting for approval", (span.approvals ?? []).join(", ") || null],
-  ];
-  return facts.filter((fact): fact is [string, string | number] => fact[1] != null);
+  return [
+    aiFinish(spans, index),
+    usage?.cached_tokens && `${usage.cached_tokens} cached tokens`,
+    usage?.cache_write_tokens && `${usage.cache_write_tokens} tokens written to cache`,
+    usage?.reasoning_tokens && `${usage.reasoning_tokens} reasoning tokens`,
+    details?.inputs != null && counted(details.inputs, "input"),
+    details?.cache_hits != null && `${details.cache_hits} from cache`,
+    details?.dimensions != null && counted(details.dimensions, "dimension"),
+    details?.questions != null && counted(details.questions, "question"),
+    details?.images != null && counted(details.images, "image"),
+    details?.mime_type,
+    details?.bytes != null && size(details.bytes),
+    details?.segments != null && counted(details.segments, "segment"),
+    details?.audio_seconds != null && `${audioLength(details.audio_seconds)} of audio`,
+    failovers?.length && `failover: ${failovers.join("; ")}`,
+    approvals?.length && `waiting for approval: ${approvals.join(", ")}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 export const aiDuration = (span: AiSpan): string =>
   span.duration_ms == null ? "" : ms(span.duration_ms);
-
-export const isEntry = (span: AiSpan): boolean => span.kind === "agent" || aiMedia(span);
