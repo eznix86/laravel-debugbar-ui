@@ -22,7 +22,7 @@ export async function start() {
   const api = createApi(window.fetch.bind(window), prefixOf(boot));
   const track = createTracker(store, api);
   const history = createHistory({ store, api, track });
-  const { host, shadow, root } = await createHost();
+  const { host, shadow, root } = createHost();
   const annotations = createAnnotations({ store, api, host });
   const bar = { store, boot, language, features, api, track, history, annotations };
   bindRoot(root, store);

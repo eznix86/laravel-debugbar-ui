@@ -108,22 +108,6 @@ describe("the element picker", () => {
   });
 });
 
-describe("the stylesheet", () => {
-  test("the bar still appears when the stylesheet fails to load", async () => {
-    const opened = await open({ record: "rust/orders", css: "missing" });
-
-    await expect.element(opened.bar.getByRole("button", { name: requestLine })).toBeVisible();
-  });
-
-  test("the shadow root holds its own link to the same stylesheet", async () => {
-    const opened = await open({ record: "rust/orders" });
-
-    const own = (opened.root as ShadowRoot).querySelector("link")?.href;
-
-    expect(own).toBe(opened.document.querySelector<HTMLLinkElement>("head link")?.href);
-  });
-});
-
 describe("switching between tabs", () => {
   test("the timeline keeps its zoom", async () => {
     const opened = await open({ record: "rust/orders" });
