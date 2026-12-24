@@ -4,7 +4,7 @@ import { aSpan, aUsage } from "~/testing/ai.ts";
 import {
   aiDetails,
   aiDuration,
-  aiEntryFacts,
+  aiNotes,
   aiFinish,
   aiItems,
   aiKind,
@@ -12,7 +12,7 @@ import {
   aiMediaKind,
   aiSummary,
   aiUsage,
-  isEntry,
+  aiTree,
 } from "~/tabs/ai/ai-spans.ts";
 
 const run = [
@@ -53,20 +53,11 @@ describe("the kind of a span", () => {
   ])("%s media is %s", (kind, expected) => {
     expect(aiMedia(aSpan({ kind }))).toBe(expected);
   });
-
-  test.each([
-    ["agent", true],
-    ["image", true],
-    ["model", false],
-    ["tool", false],
-  ])("%s gets its own entry: %s", (kind, expected) => {
-    expect(isEntry(aSpan({ kind }))).toBe(expected);
-  });
 });
 
 describe("the usage of a span", () => {
   test("an agent without usage adds up the usage of its model calls", () => {
-    expect(aiUsage(run, 0)).toEqual(aUsage(900, 120, 300, 10));
+    expect(aiUsage(run, 0)).toEqual({ ...aUsage(900, 120, 300, 10), cache_write_tokens: 0 });
   });
 
   test("a model call keeps its own usage", () => {
@@ -102,13 +93,10 @@ describe("the summary", () => {
   test("counts the calls and adds up the tokens", () => {
     const summary = aiSummary(run);
 
-    expect(summary).toEqual([
-      ["Duration", "100ms"],
-      ["Tokens", "1.0K"],
-      ["LLM calls", 2],
-      ["Tool calls", 1],
-      ["Errors", 0],
-    ]);
+    expect(summary).toEqual({
+      facts: ["100ms", "1.0K tokens", "2 model calls", "1 tool call"],
+      errors: 0,
+    });
   });
 
   test("an agent that failed because of a failed call is one error, not two", () => {
@@ -117,54 +105,89 @@ describe("the summary", () => {
       aSpan({ parent: 0, error: "rate limited", start_ms: 1 }),
     ];
 
-    const errors = aiSummary(spans).find(([key]) => key === "Errors");
-
-    expect(errors).toEqual(["Errors", 1]);
+    expect(aiSummary(spans).errors).toBe(1);
   });
 
-  test("an empty run shows zeros", () => {
-    expect(aiSummary([])).toEqual([
-      ["Duration", "0.00ms"],
-      ["Tokens", "0"],
-      ["LLM calls", 0],
-      ["Tool calls", 0],
-      ["Errors", 0],
-    ]);
+  test("leaves out what the run does not have", () => {
+    const spans = [aSpan({ kind: "image", duration_ms: 900 })];
+
+    expect(aiSummary(spans).facts).toEqual(["900ms"]);
   });
 });
 
-describe("the facts of an entry", () => {
-  test("lists tokens and the finish reason of the run", () => {
-    expect(aiEntryFacts(run, 0)).toEqual([
-      ["Input", 900],
-      ["Output", 120],
-      ["Cached", 300],
-      ["Reasoning", 10],
-      ["Finish", "stop"],
+describe("the tree of calls", () => {
+  const names = (nodes: ReturnType<typeof aiTree>): unknown[] =>
+    nodes.map((node) => [node.item.name, names(node.children)]);
+
+  test("puts each call under its caller, in the order they started", () => {
+    const spans = [
+      aSpan({ name: "agent", kind: "agent", start_ms: 10 }),
+      aSpan({ name: "second", parent: 0, start_ms: 30 }),
+      aSpan({ name: "first", parent: 0, start_ms: 20 }),
+      aSpan({ name: "nested", parent: 1, start_ms: 31 }),
+      aSpan({ name: "before", start_ms: 1 }),
+    ];
+
+    expect(names(aiTree(spans))).toEqual([
+      ["before", []],
+      [
+        "agent",
+        [
+          ["first", []],
+          ["second", [["nested", []]]],
+        ],
+      ],
     ]);
   });
 
-  test("leaves out cached and reasoning tokens when they are zero", () => {
-    const spans = [aSpan({ kind: "agent", usage: aUsage(5, 3), finish_reason: "stop" })];
+  test("a call whose caller is missing stays visible", () => {
+    const spans = [aSpan({ name: "orphan", parent: 7 })];
 
-    const keys = aiEntryFacts(spans, 0).map(([key]) => key);
+    expect(names(aiTree(spans))).toEqual([["orphan", []]]);
+  });
+});
 
-    expect(keys).toEqual(["Input", "Output", "Finish"]);
+describe("the notes of a call", () => {
+  test("an agent tells how it finished and what its calls used", () => {
+    expect(aiNotes(run, 0)).toBe("stop · 300 cached tokens · 10 reasoning tokens");
   });
 
-  test("names the tool that called a span", () => {
-    const spans = [aSpan({ kind: "tool", name: "ask" }), aSpan({ kind: "agent", parent: 0 })];
+  test("a call with nothing to add has no notes", () => {
+    const spans = [aSpan({ kind: "tool", usage: aUsage(5, 3) })];
 
-    expect(aiEntryFacts(spans, 1)).toEqual([["Called by tool", "ask"]]);
+    expect(aiNotes(spans, 0)).toBe("");
+  });
+
+  test.each([
+    [
+      { inputs: 12, dimensions: 1536, cache_hits: 9, cache_misses: 3 },
+      "12 inputs · 9 from cache · 1536 dimensions",
+    ],
+    [{ inputs: 1, cache_hits: 0 }, "1 input · 0 from cache"],
+    [{ questions: 3 }, "3 questions"],
+    [{ images: 2 }, "2 images"],
+    [{ mime_type: "audio/mpeg", bytes: 184320 }, "audio/mpeg · 180 KB"],
+    [{ segments: 14, audio_seconds: 65 }, "14 segments · 1m 05s of audio"],
+  ])("%j reads as %s", (details, expected) => {
+    expect(aiNotes([aSpan({ kind: "embeddings", details })], 0)).toBe(expected);
+  });
+
+  test("an agent adds up the tokens its calls wrote to the cache", () => {
+    const wrote = { ...aUsage(5, 3), cache_write_tokens: 40 };
+    const spans = [
+      aSpan({ kind: "agent" }),
+      aSpan({ parent: 0, usage: wrote }),
+      aSpan({ parent: 0, usage: wrote }),
+      aSpan({ parent: 0, usage: aUsage(5, 3) }),
+    ];
+
+    expect(aiNotes(spans, 0)).toBe("80 tokens written to cache");
   });
 
   test("lists failovers and approvals", () => {
-    const spans = [aSpan({ kind: "agent", failovers: ["a", "b"], approvals: ["x", "y"] })];
+    const spans = [aSpan({ failovers: ["a", "b"], approvals: ["x", "y"] })];
 
-    expect(aiEntryFacts(spans, 0)).toEqual([
-      ["Failover", "a; b"],
-      ["Waiting for approval", "x, y"],
-    ]);
+    expect(aiNotes(spans, 0)).toBe("failover: a; b · waiting for approval: x, y");
   });
 });
 
@@ -264,12 +287,6 @@ describe("AI details", () => {
 
   test.each([[null], [undefined], [{}]])("%j gives no rows", (details) => {
     expect(aiDetails(details)).toEqual([]);
-  });
-
-  test("the entry facts of a classification include its questions", () => {
-    const spans = [aSpan({ kind: "classification", details: { questions: 3 } })];
-
-    expect(aiEntryFacts(spans, 0)).toEqual([["Questions", 3]]);
   });
 
   test("the timeline parameters of an image include its count", () => {

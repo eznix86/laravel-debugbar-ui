@@ -1,9 +1,14 @@
 import { covered } from "~/tabs/covered.ts";
 import { isPhase, type TimelineItem } from "~/tabs/timeline/timeline-item.ts";
 
-export type TreeNode = { item: TimelineItem; index: number; children: TreeNode[] };
+export type TreeNode<T = TimelineItem> = { item: T; index: number; children: TreeNode<T>[] };
 
-export type FlatRow = { node: TreeNode; key: string; lines: string[]; open: boolean };
+export type FlatRow<T = TimelineItem> = {
+  node: TreeNode<T>;
+  key: string;
+  lines: string[];
+  open: boolean;
+};
 
 export function buildTree(request: TimelineItem, items: TimelineItem[]): TreeNode {
   const nodes = [request, ...items].map((item, index): TreeNode => ({ item, index, children: [] }));
@@ -12,13 +17,13 @@ export function buildTree(request: TimelineItem, items: TimelineItem[]): TreeNod
   return nodes[0];
 }
 
-export function flattenTree(
-  root: TreeNode,
+export function flattenTree<T>(
+  root: TreeNode<T>,
   id: number | null,
   closed: ReadonlySet<string>,
-): FlatRow[] {
-  const rows: FlatRow[] = [];
-  const visit = (node: TreeNode, guides: string[], last: boolean, depth: number): void => {
+): FlatRow<T>[] {
+  const rows: FlatRow<T>[] = [];
+  const visit = (node: TreeNode<T>, guides: string[], last: boolean, depth: number): void => {
     const key = `${id}:${node.index}`;
     const open = !closed.has(key);
     const lines = depth ? [...guides, last ? "is-elbow is-last" : "is-elbow"] : [];

@@ -68,12 +68,33 @@
         "input_tokens": 500,
         "output_tokens": 60,
         "cached_tokens": 0,
-        "reasoning_tokens": 0
+        "reasoning_tokens": 0,
+        "cache_write_tokens": 300
       },
       "finish_reason": "tool calls",
       "error": null,
       "failovers": [],
-      "approvals": []
+      "approvals": [],
+      "content": {
+        "input": [
+          {
+            "label": "Instructions",
+            "value": "You help customers with their orders. Look up the order before you answer."
+          },
+          {
+            "label": "User",
+            "value": "Where is my order 1042? It should have arrived on Monday."
+          }
+        ],
+        "output": [
+          {
+            "label": "Tool call: lookup_order",
+            "value": {
+              "order": 1042
+            }
+          }
+        ]
+      }
     },
     {
       "kind": "tool",
@@ -87,7 +108,34 @@
       "finish_reason": null,
       "error": null,
       "failovers": [],
-      "approvals": []
+      "approvals": [],
+      "content": {
+        "input": [
+          {
+            "label": "Arguments",
+            "value": {
+              "order": 1042
+            }
+          }
+        ],
+        "output": [
+          {
+            "label": "Result",
+            "value": {
+              "order": 1042,
+              "status": "shipped",
+              "carrier": "Northline",
+              "items": [
+                {
+                  "name": "Desk lamp",
+                  "quantity": 1
+                }
+              ],
+              "token": "••••••"
+            }
+          }
+        ]
+      }
     },
     {
       "kind": "model",
@@ -105,8 +153,47 @@
       },
       "finish_reason": "stop",
       "error": null,
-      "failovers": ["local → backup: rate limited"],
-      "approvals": []
+      "failovers": [
+        "local → backup: rate limited"
+      ],
+      "approvals": [],
+      "content": {
+        "earlier": 2,
+        "input": [
+          {
+            "label": "Tool result: lookup_order",
+            "value": {
+              "order": 1042,
+              "status": "shipped",
+              "carrier": "Northline",
+              "items": [
+                {
+                  "name": "Desk lamp",
+                  "quantity": 1
+                }
+              ],
+              "token": "••••••"
+            }
+          }
+        ],
+        "output": [
+          {
+            "label": "Reasoning",
+            "value": "The order is on its way. The customer should get an email with the new date."
+          },
+          {
+            "label": "Answer",
+            "value": "Your order 1042 is on its way with Northline.\nI will send you an email with the new delivery date."
+          },
+          {
+            "label": "Tool call: send_email",
+            "value": {
+              "to": "customer@example.com",
+              "subject": "Your order 1042"
+            }
+          }
+        ]
+      }
     },
     {
       "kind": "tool",
@@ -120,7 +207,19 @@
       "finish_reason": null,
       "error": "mailbox unavailable",
       "failovers": [],
-      "approvals": []
+      "approvals": [],
+      "content": {
+        "input": [
+          {
+            "label": "Arguments",
+            "value": {
+              "to": "customer@example.com",
+              "subject": "Your order 1042"
+            }
+          }
+        ],
+        "output": []
+      }
     }
   ],
   "phases": [],

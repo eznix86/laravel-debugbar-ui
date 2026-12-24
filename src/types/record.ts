@@ -33,6 +33,7 @@ export type AiUsage = {
   input_tokens: number;
   output_tokens: number;
   cached_tokens: number;
+  cache_write_tokens?: number;
   reasoning_tokens: number;
 };
 
@@ -49,6 +50,10 @@ export type AiDetails = {
   audio_seconds?: number;
 };
 
+export type AiPart = { label: string; value: unknown };
+
+export type AiContent = { earlier?: number; input: AiPart[]; output: AiPart[] };
+
 export type AiSpan = {
   kind: string;
   name: string;
@@ -59,6 +64,7 @@ export type AiSpan = {
   parent?: number | null;
   usage?: AiUsage | null;
   details?: AiDetails | null;
+  content?: AiContent | null;
   finish_reason?: string | null;
   error?: string | null;
   failovers?: string[];
