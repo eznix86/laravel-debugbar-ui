@@ -1,0 +1,373 @@
+{
+  "id": 1798039193206194,
+  "kind": "request",
+  "time_ms": 1798039193142,
+  "method": "GET",
+  "uri": "/orders",
+  "status": 200,
+  "duration_ms": 64.016375,
+  "ip": "127.0.0.1",
+  "details": [],
+  "route": "/orders",
+  "handler": "app::http::handlers::orders::index",
+  "handler_location": "src/routes/web.rs:9",
+  "middleware": [
+    "laravel::cookie::EncryptCookies",
+    "laravel::session::middleware::StartSession",
+    "laravel::session::forgery::PreventRequestForgery",
+    "laravel_rust_debugbar::middleware::CollectSession",
+    "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+    "app::http::middleware::example_middleware"
+  ],
+  "request_headers": [
+    [
+      "host",
+      "127.0.0.1:8000"
+    ],
+    [
+      "user-agent",
+      "curl/8.7.1"
+    ],
+    [
+      "accept",
+      "*/*"
+    ]
+  ],
+  "response_headers": [
+    [
+      "content-type",
+      "text/html; charset=utf-8"
+    ],
+    [
+      "vary",
+      "X-Inertia"
+    ],
+    [
+      "set-cookie",
+      "\u2022\u2022\u2022\u2022\u2022\u2022"
+    ],
+    [
+      "set-cookie",
+      "\u2022\u2022\u2022\u2022\u2022\u2022"
+    ],
+    [
+      "content-length",
+      "2831"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ]
+  ],
+  "inertia_component": null,
+  "inertia_props": null,
+  "inertia_page_file": null,
+  "request_body": null,
+  "cookies": [],
+  "session": {
+    "_token": "\u2022\u2022\u2022\u2022\u2022\u2022"
+  },
+  "user": {
+    "guest": true
+  },
+  "environment": {
+    "laravel_version": "0.5.0",
+    "app_name": "Laravel",
+    "environment": "local",
+    "debug": true,
+    "url": "http://localhost:8000"
+  },
+  "memory_peak_bytes": 161955840,
+  "memory_request_peak_bytes": null,
+  "queries": [
+    {
+      "sql": "select \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"email_verified_at\", \"users\".\"password\", \"users\".\"remember_token\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"users\" order by \"users\".\"id\" desc limit 5",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "src/http/handlers/orders.rs:57",
+      "backtrace": [
+        "src/http/handlers/orders.rs:57",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "laravel-rust-database/src/model/query.rs:197",
+      "start_ms": 17.641333,
+      "duration_ms": 5.208959,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "select \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"email_verified_at\", \"users\".\"password\", \"users\".\"remember_token\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"users\" order by \"users\".\"id\" desc limit 1",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "src/http/handlers/orders.rs:58",
+      "backtrace": [
+        "src/http/handlers/orders.rs:58",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "laravel-rust-database/src/model/query.rs:738",
+      "start_ms": 26.976833,
+      "duration_ms": 18.9085,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "insert into \"sessions\" (\"user_id\", \"ip_address\", \"user_agent\", \"payload\", \"last_activity\", \"id\") values (null, $1, $2, $3, $4, $5) on conflict (\"id\") do update set \"user_id\" = \"excluded\".\"user_id\", \"ip_address\" = \"excluded\".\"ip_address\", \"user_agent\" = \"excluded\".\"user_agent\", \"payload\" = \"excluded\".\"payload\", \"last_activity\" = \"excluded\".\"last_activity\"",
+      "bindings": [
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>"
+      ],
+      "bindings_hidden": true,
+      "origin": null,
+      "backtrace": [],
+      "explainable": false,
+      "runnable": false,
+      "connection": "postgres",
+      "location": "laravel-rust/src/session/database.rs:94",
+      "start_ms": 52.330584,
+      "duration_ms": 8.833708,
+      "duplicate": false,
+      "slow": false
+    }
+  ],
+  "queries_excluded": 0,
+  "messages": [
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement batch: ",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::simple_query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::simple_query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/simple_query.rs"
+        ],
+        [
+          "log.line",
+          "47"
+        ]
+      ],
+      "at_ms": 0.640375,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s0 with parameters: []",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 17.657875,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s1 with parameters: []",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 26.989458000000003,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s2 with parameters: [[REDACTED], [REDACTED], [REDACTED], [REDACTED], [REDACTED]]",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "220"
+        ]
+      ],
+      "at_ms": 52.346167,
+      "location": null,
+      "value": null
+    }
+  ],
+  "activity": [
+    {
+      "kind": "views",
+      "message": "View rendered",
+      "fields": [
+        [
+          "view",
+          "orders.summary"
+        ],
+        [
+          "duration_ms",
+          "0.414"
+        ],
+        [
+          "file",
+          "resources/views/orders/summary.html"
+        ]
+      ],
+      "at_ms": 50.331958,
+      "duration_ms": 0.414,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "views",
+      "message": "View rendered",
+      "fields": [
+        [
+          "view",
+          "orders.index"
+        ],
+        [
+          "duration_ms",
+          "1.115"
+        ],
+        [
+          "file",
+          "resources/views/orders/index.html"
+        ],
+        [
+          "params",
+          "1"
+        ]
+      ],
+      "at_ms": 51.711958,
+      "duration_ms": 1.115,
+      "code": null,
+      "trace": [],
+      "value": {
+        "orders": [
+          {
+            "number": "A-1001",
+            "customer": "Ada Lovelace",
+            "total": "$120.00",
+            "status": "paid"
+          },
+          {
+            "number": "A-1002",
+            "customer": "Grace Hopper",
+            "total": "$75.50",
+            "status": "pending"
+          },
+          {
+            "number": "A-1003",
+            "customer": "Alan Turing",
+            "total": "$310.00",
+            "status": "paid"
+          },
+          {
+            "number": "A-1004",
+            "customer": "Edsger Dijkstra",
+            "total": "$42.25",
+            "status": "pending"
+          },
+          {
+            "number": "A-1005",
+            "customer": "Barbara Liskov",
+            "total": "$99.99",
+            "status": "paid"
+          },
+          {
+            "number": "A-1006",
+            "customer": "Donald Knuth",
+            "total": "$18.00",
+            "status": "pending"
+          }
+        ]
+      }
+    }
+  ],
+  "measures": [],
+  "custom": [],
+  "ai": [],
+  "phases": [
+    {
+      "kind": "middleware",
+      "detail": "before",
+      "start_ms": 0.0,
+      "duration_ms": 0.329167,
+      "includes": []
+    },
+    {
+      "kind": "handler",
+      "detail": "app::http::handlers::orders::index",
+      "start_ms": 0.329167,
+      "duration_ms": 51.665375,
+      "includes": [
+        "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+        "app::http::middleware::example_middleware"
+      ]
+    },
+    {
+      "kind": "middleware",
+      "detail": "after",
+      "start_ms": 51.994542,
+      "duration_ms": 12.021833,
+      "includes": []
+    }
+  ]
+}

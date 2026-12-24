@@ -1,0 +1,234 @@
+{
+  "id": 1798039197532376,
+  "kind": "request",
+  "time_ms": 1798039197532,
+  "method": "GET",
+  "uri": "/orders",
+  "status": 200,
+  "duration_ms": 2.48,
+  "ip": "127.0.0.1",
+  "details": [],
+  "route": "/orders",
+  "route_name": null,
+  "handler": "app/handlers/orders.Index",
+  "handler_location": null,
+  "middleware": [
+    "go.laravel.com/middleware.EncryptCookies",
+    "go.laravel.com/middleware.StartSession",
+    "go.laravel.com/middleware.ValidateCSRFToken",
+    "go.laravel.com/auth.Session[app/models.User]",
+    "go.laravel.com/inertia.Middleware"
+  ],
+  "request_headers": [
+    [
+      "accept",
+      "*/*"
+    ],
+    [
+      "user-agent",
+      "curl/8.7.1"
+    ]
+  ],
+  "response_headers": [
+    [
+      "content-type",
+      "text/html; charset=utf-8"
+    ],
+    [
+      "vary",
+      "X-Inertia"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ]
+  ],
+  "inertia_component": null,
+  "inertia_props": null,
+  "inertia_page_file": null,
+  "request_body": null,
+  "cookies": [],
+  "session": {},
+  "user": {
+    "guest": true
+  },
+  "environment": {
+    "url": "http://localhost:8001",
+    "app_name": "Laravel",
+    "debug": true,
+    "environment": "local",
+    "go_version": "go1.27.0",
+    "laravel_version": "0.5.0"
+  },
+  "memory_peak_bytes": 38420480,
+  "queries": [
+    {
+      "sql": "select \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"email_verified_at\", \"users\".\"password\", \"users\".\"remember_token\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"users\" order by \"users\".\"id\" desc limit 5",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "handlers/orders/orders.go:45",
+      "backtrace": [
+        "handlers/orders/orders.go:45"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "default",
+      "dialect": "postgres",
+      "location": "handlers/orders/orders.go:45",
+      "start_ms": 0.133,
+      "duration_ms": 0.355,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "select \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"email_verified_at\", \"users\".\"password\", \"users\".\"remember_token\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"users\" order by \"users\".\"id\" desc limit 1",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "handlers/orders/orders.go:49",
+      "backtrace": [
+        "handlers/orders/orders.go:49"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "default",
+      "dialect": "postgres",
+      "location": "handlers/orders/orders.go:49",
+      "start_ms": 0.5880000000000001,
+      "duration_ms": 0.19,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "insert into \"sessions\" (\"id\", \"ip_address\", \"last_activity\", \"payload\", \"user_agent\", \"user_id\") values ($1, $2, $3, $4, $5, $6) on conflict (\"id\") do update set \"ip_address\" = \"excluded\".\"ip_address\", \"last_activity\" = \"excluded\".\"last_activity\", \"payload\" = \"excluded\".\"payload\", \"user_agent\" = \"excluded\".\"user_agent\", \"user_id\" = \"excluded\".\"user_id\"",
+      "bindings": [],
+      "bindings_hidden": true,
+      "origin": null,
+      "backtrace": [],
+      "explainable": false,
+      "runnable": false,
+      "connection": "default",
+      "dialect": "postgres",
+      "location": "go.laravel.com/session/database.go:62",
+      "start_ms": 1.8940000000000001,
+      "duration_ms": 0.496,
+      "duplicate": false,
+      "slow": false
+    }
+  ],
+  "queries_excluded": 0,
+  "messages": [],
+  "activity": [
+    {
+      "kind": "views",
+      "message": "orders.summary",
+      "fields": [
+        [
+          "view",
+          "orders.summary"
+        ],
+        [
+          "file",
+          "resources/views/orders/summary.html"
+        ]
+      ],
+      "at_ms": 1.257,
+      "duration_ms": null,
+      "code": null
+    },
+    {
+      "kind": "views",
+      "message": "orders.index",
+      "fields": [
+        [
+          "view",
+          "orders.index"
+        ],
+        [
+          "file",
+          "resources/views/orders/index.html"
+        ],
+        [
+          "params",
+          "2"
+        ]
+      ],
+      "at_ms": 1.851,
+      "duration_ms": 0.224,
+      "code": null,
+      "value": {
+        "Summary": "<p><strong>6</strong> orders, <strong>3</strong> paid, total <strong>$665.74</strong>.</p>\n<p>Latest member: none. Members: 0.</p>\n",
+        "Orders": [
+          {
+            "Customer": "Ada Lovelace",
+            "Number": "A-1001",
+            "Status": "paid",
+            "Total": "$120.00"
+          },
+          {
+            "Customer": "Grace Hopper",
+            "Number": "A-1002",
+            "Status": "pending",
+            "Total": "$75.50"
+          },
+          {
+            "Customer": "Alan Turing",
+            "Number": "A-1003",
+            "Status": "paid",
+            "Total": "$310.00"
+          },
+          {
+            "Customer": "Edsger Dijkstra",
+            "Number": "A-1004",
+            "Status": "pending",
+            "Total": "$42.25"
+          },
+          {
+            "Status": "paid",
+            "Total": "$99.99",
+            "Customer": "Barbara Liskov",
+            "Number": "A-1005"
+          },
+          {
+            "Customer": "Donald Knuth",
+            "Number": "A-1006",
+            "Status": "pending",
+            "Total": "$18.00"
+          }
+        ]
+      }
+    }
+  ],
+  "measures": [],
+  "custom": [],
+  "ai": [],
+  "phases": [
+    {
+      "kind": "middleware",
+      "detail": "before",
+      "start_ms": 0,
+      "duration_ms": 0.07,
+      "includes": []
+    },
+    {
+      "kind": "handler",
+      "detail": "app/handlers/orders.Index",
+      "start_ms": 0.07,
+      "duration_ms": 1.781,
+      "includes": [
+        "go.laravel.com/auth.Session[app/models.User]",
+        "go.laravel.com/inertia.Middleware"
+      ]
+    },
+    {
+      "kind": "middleware",
+      "detail": "after",
+      "start_ms": 1.851,
+      "duration_ms": 0.6379999999999999,
+      "includes": []
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": 1700000000000101,
+  "kind": "request",
+  "time_ms": 1700000000000,
+  "method": "GET",
+  "uri": "/custom",
+  "status": 200,
+  "duration_ms": 12.5,
+  "ip": "127.0.0.1",
+  "inertia_component": "Custom/Show",
+  "inertia_props": {
+    "title": "Custom page",
+    "count": 3,
+    "flags": [
+      true,
+      false,
+      null
+    ],
+    "nested": {
+      "a": {
+        "b": "deep"
+      },
+      "empty": {}
+    }
+  },
+  "inertia_page_file": "resources/js/Pages/Custom/Show.vue",
+  "request_body": {
+    "name": "Ada",
+    "tags": [
+      "a",
+      "b"
+    ]
+  },
+  "queries": [],
+  "queries_excluded": 0,
+  "messages": [],
+  "activity": [],
+  "measures": [],
+  "custom": [
+    {
+      "name": "Cart",
+      "entries": [
+        {
+          "items": 2,
+          "total": "19.90"
+        },
+        "plain text entry",
+        42
+      ]
+    },
+    {
+      "name": "Flags",
+      "entries": []
+    }
+  ],
+  "ai": [],
+  "phases": [],
+  "route": "/custom",
+  "user": {
+    "guest": false,
+    "id": "7",
+    "column": "id"
+  },
+  "details": [
+    [
+      "Region",
+      "eu-west"
+    ]
+  ],
+  "memory_request_peak_bytes": 5242880,
+  "memory_peak_bytes": 20971520
+}

@@ -1,0 +1,792 @@
+{
+  "id": 1798039197259375,
+  "kind": "request",
+  "time_ms": 1798039193310,
+  "method": "GET",
+  "uri": "/support/orders/1042",
+  "status": 200,
+  "duration_ms": 3948.747666,
+  "ip": "127.0.0.1",
+  "details": [],
+  "route": "/support/orders/1042",
+  "handler": "app::http::handlers::support_order::show",
+  "handler_location": "src/routes/web.rs:8",
+  "middleware": [
+    "laravel::cookie::EncryptCookies",
+    "laravel::session::middleware::StartSession",
+    "laravel::session::forgery::PreventRequestForgery",
+    "laravel_rust_debugbar::middleware::CollectSession",
+    "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+    "app::http::middleware::example_middleware"
+  ],
+  "request_headers": [
+    [
+      "host",
+      "127.0.0.1:8000"
+    ],
+    [
+      "user-agent",
+      "curl/8.7.1"
+    ],
+    [
+      "accept",
+      "*/*"
+    ]
+  ],
+  "response_headers": [
+    [
+      "content-type",
+      "text/html; charset=utf-8"
+    ],
+    [
+      "vary",
+      "X-Inertia"
+    ],
+    [
+      "set-cookie",
+      "\u2022\u2022\u2022\u2022\u2022\u2022"
+    ],
+    [
+      "set-cookie",
+      "\u2022\u2022\u2022\u2022\u2022\u2022"
+    ],
+    [
+      "content-length",
+      "2139"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ]
+  ],
+  "inertia_component": "SupportOrder",
+  "inertia_props": {
+    "errors": {},
+    "name": "Laravel",
+    "status": null,
+    "head": [
+      "<title data-inertia=\"title\">Laravel</title>"
+    ],
+    "question": "Where is order 1042?",
+    "answer": "Order 1042 left our warehouse yesterday and is out with the carrier. It should arrive on Thursday. You can still return it for 30 days after delivery."
+  },
+  "inertia_page_file": "resources/js/pages/SupportOrder.tsx",
+  "request_body": null,
+  "cookies": [],
+  "session": {
+    "_token": "\u2022\u2022\u2022\u2022\u2022\u2022"
+  },
+  "user": {
+    "guest": true
+  },
+  "environment": {
+    "laravel_version": "0.5.0",
+    "app_name": "Laravel",
+    "environment": "local",
+    "debug": true,
+    "url": "http://localhost:8000"
+  },
+  "memory_peak_bytes": 161955840,
+  "memory_request_peak_bytes": null,
+  "queries": [
+    {
+      "sql": "select \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"email_verified_at\", \"users\".\"password\", \"users\".\"remember_token\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"users\" order by \"users\".\"id\" desc limit 1",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "src/http/handlers/support_order.rs:18",
+      "backtrace": [
+        "src/http/handlers/support_order.rs:18",
+        "src/http/handlers/support_order.rs:15",
+        "src/http/handlers/support_order.rs:80",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "laravel-rust-database/src/model/query.rs:197",
+      "start_ms": 483.706416,
+      "duration_ms": 0.6677500000000001,
+      "duplicate": true,
+      "slow": false
+    },
+    {
+      "sql": "select \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"email_verified_at\", \"users\".\"password\", \"users\".\"remember_token\", \"users\".\"created_at\", \"users\".\"updated_at\" from \"users\" order by \"users\".\"id\" desc limit 1",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "src/http/handlers/support_order.rs:18",
+      "backtrace": [
+        "src/http/handlers/support_order.rs:18",
+        "src/http/handlers/support_order.rs:15",
+        "src/http/handlers/support_order.rs:80",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "laravel-rust-database/src/model/query.rs:197",
+      "start_ms": 2424.687583,
+      "duration_ms": 17.899583,
+      "duplicate": true,
+      "slow": false
+    },
+    {
+      "sql": "insert into \"sessions\" (\"user_id\", \"ip_address\", \"user_agent\", \"payload\", \"last_activity\", \"id\") values (null, $1, $2, $3, $4, $5) on conflict (\"id\") do update set \"user_id\" = \"excluded\".\"user_id\", \"ip_address\" = \"excluded\".\"ip_address\", \"user_agent\" = \"excluded\".\"user_agent\", \"payload\" = \"excluded\".\"payload\", \"last_activity\" = \"excluded\".\"last_activity\"",
+      "bindings": [
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>"
+      ],
+      "bindings_hidden": true,
+      "origin": null,
+      "backtrace": [],
+      "explainable": false,
+      "runnable": false,
+      "connection": "postgres",
+      "location": "laravel-rust/src/session/database.rs:94",
+      "start_ms": 3945.169125,
+      "duration_ms": 0.676875,
+      "duplicate": false,
+      "slow": false
+    }
+  ],
+  "queries_excluded": 0,
+  "messages": [
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s1 with parameters: []",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 483.71125,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "starting new connection 'Some(\"localhost\")'",
+      "fields": [
+        [
+          "log.target",
+          "reqwest::connect"
+        ],
+        [
+          "log.module_path",
+          "reqwest::connect"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/reqwest-0.13.5/src/connect.rs"
+        ],
+        [
+          "log.line",
+          "929"
+        ]
+      ],
+      "at_ms": 1629.839541,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement batch: ",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::simple_query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::simple_query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/simple_query.rs"
+        ],
+        [
+          "log.line",
+          "47"
+        ]
+      ],
+      "at_ms": 2420.5428749999996,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s1 with parameters: []",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 2424.705833,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "target": "laravel::sms",
+      "message": "SMS logged",
+      "fields": [
+        [
+          "id",
+          "01a2a37c-d644-7df0-b4e6-2cb4beb6b9e6"
+        ],
+        [
+          "from",
+          "+15555550100"
+        ],
+        [
+          "to",
+          "+15555550123"
+        ]
+      ],
+      "at_ms": 3942.465666,
+      "location": "laravel-rust-notifications/src/sms.rs:106",
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "laravel::sms",
+      "message": "SMS logged text",
+      "fields": [
+        [
+          "id",
+          "01a2a37c-d644-7df0-b4e6-2cb4beb6b9e6"
+        ],
+        [
+          "text",
+          "Order 1042 arrives Thursday."
+        ]
+      ],
+      "at_ms": 3942.575958,
+      "location": "laravel-rust-notifications/src/sms.rs:107",
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "target": "app::http::handlers::support_order",
+      "message": "Support reply sent",
+      "fields": [
+        [
+          "order",
+          "1042"
+        ]
+      ],
+      "at_ms": 3942.808541,
+      "location": "src/http/handlers/support_order.rs:90",
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement batch: ",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::simple_query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::simple_query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/simple_query.rs"
+        ],
+        [
+          "log.line",
+          "47"
+        ]
+      ],
+      "at_ms": 3944.839333,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s2 with parameters: [[REDACTED], [REDACTED], [REDACTED], [REDACTED], [REDACTED]]",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "220"
+        ]
+      ],
+      "at_ms": 3945.183166,
+      "location": null,
+      "value": null
+    }
+  ],
+  "activity": [
+    {
+      "kind": "cache",
+      "message": "Cache missed",
+      "fields": [
+        [
+          "store",
+          "memory"
+        ],
+        [
+          "key",
+          "customer:7:profile"
+        ],
+        [
+          "duration_ms",
+          "0.04"
+        ]
+      ],
+      "at_ms": 0.613541,
+      "duration_ms": 0.04,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "cache",
+      "message": "Cache key written",
+      "fields": [
+        [
+          "store",
+          "memory"
+        ],
+        [
+          "key",
+          "customer:7:profile"
+        ],
+        [
+          "ttl_seconds",
+          "1"
+        ],
+        [
+          "duration_ms",
+          "0.02"
+        ]
+      ],
+      "at_ms": 0.691083,
+      "duration_ms": 0.02,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "cache",
+      "message": "Cache missed",
+      "fields": [
+        [
+          "store",
+          "memory"
+        ],
+        [
+          "key",
+          "policy:refunds"
+        ],
+        [
+          "duration_ms",
+          "0.022"
+        ]
+      ],
+      "at_ms": 1326.7199999999998,
+      "duration_ms": 0.022,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "cache",
+      "message": "Cache key written",
+      "fields": [
+        [
+          "store",
+          "memory"
+        ],
+        [
+          "key",
+          "policy:refunds"
+        ],
+        [
+          "ttl_seconds",
+          "3600"
+        ],
+        [
+          "duration_ms",
+          "0.025"
+        ]
+      ],
+      "at_ms": 1326.801375,
+      "duration_ms": 0.025,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "http",
+      "message": "GET http://localhost:8000/up 200 5.4ms",
+      "fields": [
+        [
+          "status",
+          "200"
+        ],
+        [
+          "duration_ms",
+          "5.427"
+        ]
+      ],
+      "at_ms": 1634.2814159999998,
+      "duration_ms": 5.427,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "mail",
+      "message": "Mail logged",
+      "fields": [
+        [
+          "id",
+          "01a2a37c-d644-7070-bc8e-ee105cb29d85"
+        ],
+        [
+          "from",
+          "Laravel <hello@example.com>"
+        ],
+        [
+          "to",
+          "customer@example.com"
+        ],
+        [
+          "cc",
+          ""
+        ],
+        [
+          "bcc",
+          ""
+        ],
+        [
+          "subject",
+          "Order 1042 is on its way"
+        ],
+        [
+          "attachments",
+          "0"
+        ],
+        [
+          "text",
+          "It should arrive on Thursday."
+        ]
+      ],
+      "at_ms": 3942.299208,
+      "duration_ms": null,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "mail",
+      "message": "Mail sent",
+      "fields": [
+        [
+          "mailer",
+          "log"
+        ],
+        [
+          "id",
+          "01a2a37c-d644-7070-bc8e-ee105cb29d85"
+        ]
+      ],
+      "at_ms": 3942.328416,
+      "duration_ms": 0.197833,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "notification",
+      "message": "SMS sent",
+      "fields": [
+        [
+          "sender",
+          "log"
+        ],
+        [
+          "id",
+          "01a2a37c-d644-7df0-b4e6-2cb4beb6b9e6"
+        ]
+      ],
+      "at_ms": 3942.642791,
+      "duration_ms": 0.227041,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "broadcast",
+      "message": "Broadcasting event",
+      "fields": [
+        [
+          "event",
+          "OrderStatusChecked"
+        ],
+        [
+          "channels",
+          "orders.1042"
+        ],
+        [
+          "payload",
+          "{\"order\":1042}"
+        ]
+      ],
+      "at_ms": 3942.762208,
+      "duration_ms": null,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "views",
+      "message": "View rendered",
+      "fields": [
+        [
+          "view",
+          "app"
+        ],
+        [
+          "duration_ms",
+          "0.982"
+        ],
+        [
+          "file",
+          "resources/views/app.html"
+        ]
+      ],
+      "at_ms": 3944.523916,
+      "duration_ms": 0.982,
+      "code": null,
+      "trace": []
+    }
+  ],
+  "measures": [],
+  "custom": [],
+  "ai": [
+    {
+      "kind": "agent",
+      "name": "SupportAgent",
+      "provider": "local",
+      "model": "support-large",
+      "start_ms": 1.301375,
+      "duration_ms": 3940.399833,
+      "parent": null,
+      "usage": {
+        "input_tokens": 5890,
+        "output_tokens": 417,
+        "cached_tokens": 3456,
+        "reasoning_tokens": 72
+      },
+      "finish_reason": "model",
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "model",
+      "name": "support-large",
+      "provider": "local",
+      "model": "support-large",
+      "start_ms": 1.472833,
+      "duration_ms": 481.83675,
+      "parent": 0,
+      "usage": {
+        "input_tokens": 640,
+        "output_tokens": 48,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "finish_reason": "tool calls",
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "tool",
+      "name": "find_order",
+      "provider": "",
+      "model": "",
+      "start_ms": 483.4818330000001,
+      "duration_ms": 80.851167,
+      "parent": 0,
+      "usage": null,
+      "finish_reason": null,
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "model",
+      "name": "support-large",
+      "provider": "local",
+      "model": "support-large",
+      "start_ms": 564.601458,
+      "duration_ms": 761.917458,
+      "parent": 0,
+      "usage": {
+        "input_tokens": 1180,
+        "output_tokens": 96,
+        "cached_tokens": 640,
+        "reasoning_tokens": 0
+      },
+      "finish_reason": "tool calls",
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "tool",
+      "name": "refund_policy",
+      "provider": "",
+      "model": "",
+      "start_ms": 1326.657666,
+      "duration_ms": 213.365375,
+      "parent": 0,
+      "usage": null,
+      "finish_reason": null,
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "tool",
+      "name": "track_parcel",
+      "provider": "",
+      "model": "",
+      "start_ms": 1326.618208,
+      "duration_ms": 530.3507079999999,
+      "parent": 0,
+      "usage": null,
+      "finish_reason": null,
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "model",
+      "name": "support-large",
+      "provider": "local",
+      "model": "support-large",
+      "start_ms": 1857.242625,
+      "duration_ms": 562.952291,
+      "parent": 0,
+      "usage": {
+        "input_tokens": 1720,
+        "output_tokens": 61,
+        "cached_tokens": 1152,
+        "reasoning_tokens": 0
+      },
+      "finish_reason": "tool calls",
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "tool",
+      "name": "find_order",
+      "provider": "",
+      "model": "",
+      "start_ms": 2420.325666,
+      "duration_ms": 99.095584,
+      "parent": 0,
+      "usage": null,
+      "finish_reason": null,
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    },
+    {
+      "kind": "model",
+      "name": "support-large",
+      "provider": "local",
+      "model": "support-large",
+      "start_ms": 2519.572791,
+      "duration_ms": 1421.9579170000002,
+      "parent": 0,
+      "usage": {
+        "input_tokens": 2350,
+        "output_tokens": 212,
+        "cached_tokens": 1664,
+        "reasoning_tokens": 72
+      },
+      "finish_reason": "stop",
+      "error": null,
+      "failovers": [],
+      "approvals": []
+    }
+  ],
+  "phases": [
+    {
+      "kind": "middleware",
+      "detail": "before",
+      "start_ms": 0.0,
+      "duration_ms": 0.359416,
+      "includes": []
+    },
+    {
+      "kind": "handler",
+      "detail": "app::http::handlers::support_order::show",
+      "start_ms": 0.359416,
+      "duration_ms": 3944.282209,
+      "includes": [
+        "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+        "app::http::middleware::example_middleware"
+      ]
+    },
+    {
+      "kind": "middleware",
+      "detail": "after",
+      "start_ms": 3944.641625,
+      "duration_ms": 4.106041000000005,
+      "includes": []
+    }
+  ]
+}

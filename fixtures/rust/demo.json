@@ -1,0 +1,712 @@
+{
+  "id": 1798039197364379,
+  "kind": "request",
+  "time_ms": 1798039197323,
+  "method": "GET",
+  "uri": "/debugbar-demo",
+  "status": 200,
+  "duration_ms": 40.763625,
+  "ip": "127.0.0.1",
+  "details": [],
+  "route": "/debugbar-demo",
+  "handler": "app::http::handlers::debugbar_demo::show",
+  "handler_location": "src/routes/web.rs:7",
+  "middleware": [
+    "laravel::cookie::EncryptCookies",
+    "laravel::session::middleware::StartSession",
+    "laravel::session::forgery::PreventRequestForgery",
+    "laravel_rust_debugbar::middleware::CollectSession",
+    "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+    "app::http::middleware::example_middleware"
+  ],
+  "request_headers": [
+    [
+      "host",
+      "127.0.0.1:8000"
+    ],
+    [
+      "user-agent",
+      "curl/8.7.1"
+    ],
+    [
+      "accept",
+      "*/*"
+    ]
+  ],
+  "response_headers": [
+    [
+      "content-type",
+      "text/html; charset=utf-8"
+    ],
+    [
+      "vary",
+      "X-Inertia"
+    ],
+    [
+      "set-cookie",
+      "\u2022\u2022\u2022\u2022\u2022\u2022"
+    ],
+    [
+      "set-cookie",
+      "\u2022\u2022\u2022\u2022\u2022\u2022"
+    ],
+    [
+      "content-length",
+      "1964"
+    ],
+    [
+      "x-frame-options",
+      "SAMEORIGIN"
+    ],
+    [
+      "x-content-type-options",
+      "nosniff"
+    ]
+  ],
+  "inertia_component": "DebugbarDemo",
+  "inertia_props": {
+    "errors": {},
+    "name": "Laravel",
+    "status": null,
+    "head": [
+      "<title data-inertia=\"title\">Laravel</title>"
+    ],
+    "pings": 0,
+    "healthStatus": 200
+  },
+  "inertia_page_file": "resources/js/pages/DebugbarDemo.tsx",
+  "request_body": null,
+  "cookies": [],
+  "session": {
+    "_token": "\u2022\u2022\u2022\u2022\u2022\u2022"
+  },
+  "user": {
+    "guest": true
+  },
+  "environment": {
+    "laravel_version": "0.5.0",
+    "app_name": "Laravel",
+    "environment": "local",
+    "debug": true,
+    "url": "http://localhost:8000"
+  },
+  "memory_peak_bytes": 161955840,
+  "memory_request_peak_bytes": null,
+  "queries": [
+    {
+      "sql": "select \"pings\".\"id\", \"pings\".\"message\", \"pings\".\"created_at\", \"pings\".\"updated_at\" from \"pings\" order by \"pings\".\"id\" desc limit 5",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "src/http/handlers/debugbar_demo.rs:20",
+      "backtrace": [
+        "src/http/handlers/debugbar_demo.rs:20",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "laravel-rust-database/src/model/query.rs:197",
+      "start_ms": 0.640749,
+      "duration_ms": 3.255792,
+      "duplicate": true,
+      "slow": false
+    },
+    {
+      "sql": "select \"pings\".\"id\", \"pings\".\"message\", \"pings\".\"created_at\", \"pings\".\"updated_at\" from \"pings\" order by \"pings\".\"id\" desc limit 5",
+      "bindings": [],
+      "bindings_hidden": false,
+      "origin": "src/http/handlers/debugbar_demo.rs:21",
+      "backtrace": [
+        "src/http/handlers/debugbar_demo.rs:21",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "laravel-rust-database/src/model/query.rs:197",
+      "start_ms": 8.255917,
+      "duration_ms": 0.452333,
+      "duplicate": true,
+      "slow": false
+    },
+    {
+      "sql": "insert into \"cache\" (\"key\", \"value\", \"expiration\") values ($1, $2, $3) on conflict (\"key\") do update set \"value\" = \"excluded\".\"value\", \"expiration\" = \"excluded\".\"expiration\"",
+      "bindings": [
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>"
+      ],
+      "bindings_hidden": true,
+      "origin": "src/http/handlers/debugbar_demo.rs:23",
+      "backtrace": [
+        "src/http/handlers/debugbar_demo.rs:23",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": false,
+      "runnable": false,
+      "connection": "postgres",
+      "location": "laravel-rust/src/cache/database.rs:313",
+      "start_ms": 13.011791,
+      "duration_ms": 4.5469170000000005,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "select \"value\", \"expiration\" from \"cache\" where \"key\" = $1 limit 1",
+      "bindings": [
+        "<Value<'_>>"
+      ],
+      "bindings_hidden": true,
+      "origin": "src/http/handlers/debugbar_demo.rs:24",
+      "backtrace": [
+        "src/http/handlers/debugbar_demo.rs:24",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": false,
+      "connection": "postgres",
+      "location": "laravel-rust/src/cache/database.rs:170",
+      "start_ms": 23.003958,
+      "duration_ms": 1.339,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "select \"value\", \"expiration\" from \"cache\" where \"key\" = $1 limit 1",
+      "bindings": [
+        "<Value<'_>>"
+      ],
+      "bindings_hidden": true,
+      "origin": "src/http/handlers/debugbar_demo.rs:25",
+      "backtrace": [
+        "src/http/handlers/debugbar_demo.rs:25",
+        "src/http/middleware/mod.rs:10",
+        "src/http/middleware/mod.rs:9"
+      ],
+      "explainable": true,
+      "runnable": false,
+      "connection": "postgres",
+      "location": "laravel-rust/src/cache/database.rs:170",
+      "start_ms": 28.882208,
+      "duration_ms": 0.691875,
+      "duplicate": false,
+      "slow": false
+    },
+    {
+      "sql": "insert into \"sessions\" (\"user_id\", \"ip_address\", \"user_agent\", \"payload\", \"last_activity\", \"id\") values (null, $1, $2, $3, $4, $5) on conflict (\"id\") do update set \"user_id\" = \"excluded\".\"user_id\", \"ip_address\" = \"excluded\".\"ip_address\", \"user_agent\" = \"excluded\".\"user_agent\", \"payload\" = \"excluded\".\"payload\", \"last_activity\" = \"excluded\".\"last_activity\"",
+      "bindings": [
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>",
+        "<Value<'_>>"
+      ],
+      "bindings_hidden": true,
+      "origin": null,
+      "backtrace": [],
+      "explainable": false,
+      "runnable": false,
+      "connection": "postgres",
+      "location": "laravel-rust/src/session/database.rs:94",
+      "start_ms": 37.092249,
+      "duration_ms": 0.799084,
+      "duplicate": false,
+      "slow": false
+    }
+  ],
+  "queries_excluded": 0,
+  "messages": [
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "preparing query s13: select \"pings\".\"id\", \"pings\".\"message\", \"pings\".\"created_at\", \"pings\".\"updated_at\" from \"pings\" order by \"pings\".\"id\" desc limit 5",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::prepare"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::prepare"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/prepare.rs"
+        ],
+        [
+          "log.line",
+          "122"
+        ]
+      ],
+      "at_ms": 0.652708,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s13 with parameters: []",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 2.7668329999999997,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s13 with parameters: []",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 8.270166000000001,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "preparing query s14 with types [Other(Other { name: \"\", oid: 0, kind: Simple, schema: \"\" }), Other(Other { name: \"\", oid: 0, kind: Simple, schema: \"\" }), Timestamptz]: insert into \"cache\" (\"key\", \"value\", \"expiration\") values ($1, $2, $3) on conflict (\"key\") do update set \"value\" = \"excluded\".\"value\", \"expiration\" = \"excluded\".\"expiration\"",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::prepare"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::prepare"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/prepare.rs"
+        ],
+        [
+          "log.line",
+          "124"
+        ]
+      ],
+      "at_ms": 13.024208,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s14 with parameters: [[REDACTED], [REDACTED], [REDACTED]]",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "220"
+        ]
+      ],
+      "at_ms": 13.989625,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "preparing query s15 with types [Other(Other { name: \"\", oid: 0, kind: Simple, schema: \"\" })]: select \"value\", \"expiration\" from \"cache\" where \"key\" = $1 limit 1",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::prepare"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::prepare"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/prepare.rs"
+        ],
+        [
+          "log.line",
+          "124"
+        ]
+      ],
+      "at_ms": 23.016541,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s15 with parameters: [[REDACTED]]",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 23.662791,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s15 with parameters: [[REDACTED]]",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "45"
+        ]
+      ],
+      "at_ms": 28.908833,
+      "location": null,
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "app::http::handlers::debugbar_demo",
+      "message": "Loaded the latest pings",
+      "fields": [
+        [
+          "pings",
+          "0"
+        ]
+      ],
+      "at_ms": 35.063125,
+      "location": "src/http/handlers/debugbar_demo.rs:31",
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "target": "app::http::handlers::debugbar_demo",
+      "message": "Debugbar demo ran",
+      "fields": [],
+      "at_ms": 35.221958,
+      "location": "src/http/handlers/debugbar_demo.rs:32",
+      "value": null
+    },
+    {
+      "level": "WARN",
+      "target": "app::http::handlers::debugbar_demo",
+      "message": "This cache key is always missing",
+      "fields": [
+        [
+          "key",
+          "debugbar-demo-missing"
+        ]
+      ],
+      "at_ms": 35.322041,
+      "location": "src/http/handlers/debugbar_demo.rs:33",
+      "value": null
+    },
+    {
+      "level": "ERROR",
+      "target": "app::http::handlers::debugbar_demo",
+      "message": "A sample error line, nothing failed",
+      "fields": [],
+      "at_ms": 35.413791,
+      "location": "src/http/handlers/debugbar_demo.rs:34",
+      "value": null
+    },
+    {
+      "level": "DEBUG",
+      "target": "log",
+      "message": "executing statement s2 with parameters: [[REDACTED], [REDACTED], [REDACTED], [REDACTED], [REDACTED]]",
+      "fields": [
+        [
+          "log.target",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.module_path",
+          "tokio_postgres::query"
+        ],
+        [
+          "log.file",
+          "/app/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-postgres-0.7.19/src/query.rs"
+        ],
+        [
+          "log.line",
+          "220"
+        ]
+      ],
+      "at_ms": 37.121500000000005,
+      "location": null,
+      "value": null
+    }
+  ],
+  "activity": [
+    {
+      "kind": "cache",
+      "message": "Cache key written",
+      "fields": [
+        [
+          "store",
+          "database"
+        ],
+        [
+          "key",
+          "debugbar-demo"
+        ],
+        [
+          "ttl_seconds",
+          "60"
+        ],
+        [
+          "duration_ms",
+          "10.121"
+        ]
+      ],
+      "at_ms": 22.774125,
+      "duration_ms": 10.121,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "cache",
+      "message": "Cache hit",
+      "fields": [
+        [
+          "store",
+          "database"
+        ],
+        [
+          "key",
+          "debugbar-demo"
+        ],
+        [
+          "duration_ms",
+          "5.68"
+        ]
+      ],
+      "at_ms": 28.518416,
+      "duration_ms": 5.68,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "cache",
+      "message": "Cache missed",
+      "fields": [
+        [
+          "store",
+          "database"
+        ],
+        [
+          "key",
+          "debugbar-demo-missing"
+        ],
+        [
+          "duration_ms",
+          "4.826"
+        ]
+      ],
+      "at_ms": 33.436458,
+      "duration_ms": 4.826,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "http",
+      "message": "GET http://localhost:8000/up 200 1.1ms",
+      "fields": [
+        [
+          "status",
+          "200"
+        ],
+        [
+          "duration_ms",
+          "1.092"
+        ]
+      ],
+      "at_ms": 34.700458000000005,
+      "duration_ms": 1.092,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "mail",
+      "message": "Mail logged",
+      "fields": [
+        [
+          "id",
+          "01a2a37c-d6ae-7a30-abd3-5f5d7821714a"
+        ],
+        [
+          "from",
+          "Laravel <hello@example.com>"
+        ],
+        [
+          "to",
+          "demo@example.com"
+        ],
+        [
+          "cc",
+          ""
+        ],
+        [
+          "bcc",
+          ""
+        ],
+        [
+          "subject",
+          "Debugbar demo"
+        ],
+        [
+          "attachments",
+          "0"
+        ],
+        [
+          "text",
+          "Sent by the debugbar demo page."
+        ]
+      ],
+      "at_ms": 35.009833,
+      "duration_ms": null,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "mail",
+      "message": "Mail sent",
+      "fields": [
+        [
+          "mailer",
+          "log"
+        ],
+        [
+          "id",
+          "01a2a37c-d6ae-7a30-abd3-5f5d7821714a"
+        ]
+      ],
+      "at_ms": 35.0355,
+      "duration_ms": 0.13125,
+      "code": null,
+      "trace": []
+    },
+    {
+      "kind": "views",
+      "message": "View rendered",
+      "fields": [
+        [
+          "view",
+          "app"
+        ],
+        [
+          "duration_ms",
+          "0.579"
+        ],
+        [
+          "file",
+          "resources/views/app.html"
+        ]
+      ],
+      "at_ms": 36.488458,
+      "duration_ms": 0.579,
+      "code": null,
+      "trace": []
+    }
+  ],
+  "measures": [
+    {
+      "label": "GET /up",
+      "start_ms": 33.478375,
+      "duration_ms": 1.278,
+      "params": []
+    }
+  ],
+  "custom": [],
+  "ai": [],
+  "phases": [
+    {
+      "kind": "middleware",
+      "detail": "before",
+      "start_ms": 0.0,
+      "duration_ms": 0.34858300000000003,
+      "includes": []
+    },
+    {
+      "kind": "handler",
+      "detail": "app::http::handlers::debugbar_demo::show",
+      "start_ms": 0.34858300000000003,
+      "duration_ms": 36.308708,
+      "includes": [
+        "app::http::middleware::handle_inertia_requests::HandleInertiaRequests",
+        "app::http::middleware::example_middleware"
+      ]
+    },
+    {
+      "kind": "middleware",
+      "detail": "after",
+      "start_ms": 36.657291,
+      "duration_ms": 4.106333999999997,
+      "includes": []
+    }
+  ]
+}

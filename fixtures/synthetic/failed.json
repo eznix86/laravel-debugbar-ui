@@ -1,0 +1,119 @@
+{
+  "id": 1700000000000002,
+  "kind": "request",
+  "time_ms": 1700000000000,
+  "method": "GET",
+  "uri": "/checkout",
+  "status": 500,
+  "duration_ms": 48.2,
+  "ip": "127.0.0.1",
+  "details": [],
+  "route": "/checkout",
+  "handler": "app::checkout::pay",
+  "handler_location": "src/checkout.rs:42",
+  "middleware": [
+    "app::auth"
+  ],
+  "request_headers": [],
+  "response_headers": [],
+  "inertia_component": null,
+  "inertia_props": null,
+  "inertia_page_file": null,
+  "request_body": null,
+  "cookies": [],
+  "session": {},
+  "user": {
+    "guest": true
+  },
+  "environment": {
+    "app_name": "Example",
+    "environment": "local",
+    "debug": true,
+    "url": "http://localhost"
+  },
+  "memory_peak_bytes": 52428800,
+  "queries": [
+    {
+      "sql": "select * from orders where id = $1",
+      "bindings": [
+        "7"
+      ],
+      "bindings_hidden": false,
+      "origin": "src/checkout.rs:30",
+      "backtrace": [
+        "src/checkout.rs:30"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "src/db.rs:10",
+      "start_ms": 2.0,
+      "duration_ms": 3.5,
+      "duplicate": false,
+      "slow": false
+    }
+  ],
+  "queries_excluded": 0,
+  "messages": [
+    {
+      "level": "ERROR",
+      "target": "app::checkout",
+      "message": "the payment gateway timed out",
+      "fields": [],
+      "at_ms": 40.0,
+      "location": "src/checkout.rs:42",
+      "value": null
+    }
+  ],
+  "activity": [
+    {
+      "kind": "exceptions",
+      "message": "the payment gateway timed out",
+      "fields": [
+        [
+          "type",
+          "GatewayTimeout"
+        ],
+        [
+          "location",
+          "src/checkout.rs:42"
+        ],
+        [
+          "causes",
+          "[\"connection reset by peer\",\"read timeout after 30s\"]"
+        ]
+      ],
+      "at_ms": 40.0,
+      "duration_ms": null,
+      "code": {
+        "file": "src/checkout.rs",
+        "line": 42,
+        "start_line": 40,
+        "lines": [
+          "    let order = load(id)?;",
+          "    // retry once",
+          "    let paid = gateway.charge(&order, 100).await?;"
+        ]
+      },
+      "trace": [
+        {
+          "function": "app::checkout::pay",
+          "location": "src/checkout.rs:42"
+        },
+        {
+          "function": "app::router::dispatch",
+          "location": "src/router.rs:88"
+        },
+        {
+          "function": "tokio::runtime::task::run",
+          "location": "/app/.cargo/registry/src/index.crates.io-0/tokio-1.0.0/src/task.rs:12"
+        }
+      ]
+    }
+  ],
+  "measures": [],
+  "custom": [],
+  "ai": [],
+  "phases": [],
+  "route_name": "checkout.pay"
+}

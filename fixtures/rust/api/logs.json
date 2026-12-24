@@ -1,0 +1,7 @@
+{
+  "file": "/app/storage/logs/app.log",
+  "lines": [
+    "[2026-01-01 10:00:00] local.INFO: Example started",
+    "[2026-01-01 10:00:05] local.ERROR: Example failed to send a mail"
+  ]
+}

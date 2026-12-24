@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>laravel-debugbar-ui</title>
+    <script>
+      window.__errors = [];
+      addEventListener("error", (event) => window.__errors.push(event.message));
+      addEventListener("unhandledrejection", (event) => window.__errors.push(String(event.reason)));
+      const report = console.error;
+      console.error = (...args) => {
+        window.__errors.push(args.join(" "));
+        report(...args);
+      };
+    </script>
+  </head>
+  <body>
+    <script type="module" src="/src/dev/main.ts"></script>
+  </body>
+</html>

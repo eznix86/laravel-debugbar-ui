@@ -1,0 +1,157 @@
+{
+  "id": 1700000000000004,
+  "kind": "request",
+  "time_ms": 1700000000000,
+  "method": "GET",
+  "uri": "/hostile<img src=x onerror=\"window.__pwned=true\">",
+  "status": 500,
+  "duration_ms": 48.2,
+  "ip": "127.0.0.1",
+  "details": [],
+  "route": "/hostile<img src=x onerror=\"window.__pwned=true\">",
+  "handler": "<img src=x onerror=\"window.__pwned=true\">",
+  "handler_location": "src/checkout.rs:42",
+  "middleware": [],
+  "request_headers": [
+    [
+      "x-test",
+      "<img src=x onerror=\"window.__pwned=true\">"
+    ]
+  ],
+  "response_headers": [
+    [
+      "x-test",
+      "<img src=x onerror=\"window.__pwned=true\">"
+    ]
+  ],
+  "inertia_component": null,
+  "inertia_props": null,
+  "inertia_page_file": null,
+  "request_body": null,
+  "cookies": [],
+  "session": {
+    "key": "<img src=x onerror=\"window.__pwned=true\">"
+  },
+  "user": {
+    "guest": true
+  },
+  "environment": {
+    "app_name": "<img src=x onerror=\"window.__pwned=true\">",
+    "environment": "local",
+    "debug": true,
+    "url": "http://localhost"
+  },
+  "memory_peak_bytes": 52428800,
+  "queries": [
+    {
+      "sql": "select '<img src=x onerror=\"window.__pwned=true\">' from orders",
+      "bindings": [
+        "7"
+      ],
+      "bindings_hidden": false,
+      "origin": "src/checkout.rs:30",
+      "backtrace": [
+        "src/checkout.rs:30"
+      ],
+      "explainable": true,
+      "runnable": true,
+      "connection": "postgres",
+      "location": "src/db.rs:10",
+      "start_ms": 2.0,
+      "duration_ms": 3.5,
+      "duplicate": false,
+      "slow": false
+    }
+  ],
+  "queries_excluded": 0,
+  "messages": [
+    {
+      "level": "ERROR",
+      "target": "<img src=x onerror=\"window.__pwned=true\">",
+      "message": "<img src=x onerror=\"window.__pwned=true\">",
+      "fields": [],
+      "at_ms": 40.0,
+      "location": "src/checkout.rs:42",
+      "value": null
+    }
+  ],
+  "activity": [
+    {
+      "kind": "exceptions",
+      "message": "<img src=x onerror=\"window.__pwned=true\">",
+      "fields": [
+        [
+          "type",
+          "<img src=x onerror=\"window.__pwned=true\">"
+        ],
+        [
+          "location",
+          "src/checkout.rs:42"
+        ],
+        [
+          "causes",
+          "[\"connection reset by peer\",\"read timeout after 30s\"]"
+        ]
+      ],
+      "at_ms": 40.0,
+      "duration_ms": null,
+      "code": {
+        "file": "src/checkout.rs",
+        "line": 42,
+        "start_line": 40,
+        "lines": [
+          "<img src=x onerror=\"window.__pwned=true\">",
+          "<img src=x onerror=\"window.__pwned=true\">",
+          "<img src=x onerror=\"window.__pwned=true\">"
+        ]
+      },
+      "trace": [
+        {
+          "function": "<img src=x onerror=\"window.__pwned=true\">",
+          "location": "src/checkout.rs:42"
+        },
+        {
+          "function": "app::router::dispatch",
+          "location": "src/router.rs:88"
+        },
+        {
+          "function": "tokio::runtime::task::run",
+          "location": "/app/.cargo/registry/src/index.crates.io-0/tokio-1.0.0/src/task.rs:12"
+        }
+      ]
+    },
+    {
+      "kind": "cache",
+      "message": "<img src=x onerror=\"window.__pwned=true\">",
+      "fields": [
+        [
+          "key",
+          "<img src=x onerror=\"window.__pwned=true\">"
+        ]
+      ],
+      "at_ms": 1.0,
+      "duration_ms": 0.1,
+      "code": null,
+      "trace": []
+    }
+  ],
+  "measures": [],
+  "custom": [],
+  "ai": [
+    {
+      "kind": "agent",
+      "name": "<img src=x onerror=\"window.__pwned=true\">",
+      "provider": "<img src=x onerror=\"window.__pwned=true\">",
+      "model": "<img src=x onerror=\"window.__pwned=true\">",
+      "start_ms": 1.0,
+      "duration_ms": 10.0,
+      "parent": null,
+      "usage": null,
+      "finish_reason": "<img src=x onerror=\"window.__pwned=true\">",
+      "error": "<img src=x onerror=\"window.__pwned=true\">",
+      "failovers": [],
+      "approvals": []
+    }
+  ],
+  "phases": []
+}
