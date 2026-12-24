@@ -13,31 +13,34 @@ const insideBar = (event: Event, host: Element | null) =>
   host !== null && event.composedPath().includes(host);
 
 export function usePicking({ active, host, onHover, onPick }: Options): void {
-  const callbacks = useRef({ onHover, onPick });
-  callbacks.current = { onHover, onPick };
+  const latest = useRef({ active, onHover, onPick });
+  latest.current = { active, onHover, onPick };
 
   useLayoutEffect(() => {
-    if (!active) return;
     const swallow = (event: Event) => {
+      if (!latest.current.active) return;
       if (!(event.target instanceof Element) || insideBar(event, host)) return;
       event.preventDefault();
       event.stopPropagation();
       event.stopImmediatePropagation();
-      if (event.type === "click") callbacks.current.onPick(event.target);
+      if (event.type === "click") latest.current.onPick(event.target);
     };
     const hover = (event: Event) => {
+      if (!latest.current.active) return;
       const target = event.target;
-      callbacks.current.onHover(
-        target instanceof Element && !insideBar(event, host) ? target : null,
-      );
+      latest.current.onHover(target instanceof Element && !insideBar(event, host) ? target : null);
     };
-    document.documentElement.classList.add("dbb-picking");
     for (const type of swallowed) window.addEventListener(type, swallow, true);
     window.addEventListener("pointermove", hover, true);
     return () => {
-      document.documentElement.classList.remove("dbb-picking");
       for (const type of swallowed) window.removeEventListener(type, swallow, true);
       window.removeEventListener("pointermove", hover, true);
     };
-  }, [active, host]);
+  }, [host]);
+
+  useLayoutEffect(() => {
+    if (!active) return;
+    document.documentElement.classList.add("dbb-picking");
+    return () => document.documentElement.classList.remove("dbb-picking");
+  }, [active]);
 }
