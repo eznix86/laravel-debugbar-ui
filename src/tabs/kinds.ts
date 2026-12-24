@@ -14,4 +14,12 @@ export const timelineKinds = {
   tool: "Tool",
 } as const;
 
+export const aiMediaKinds = {
+  embeddings: "Embeddings",
+  classification: "Classification",
+  image: "Image",
+  audio: "Audio",
+  transcription: "Transcription",
+} as const;
+
 export type TimelineKind = keyof typeof timelineKinds;

@@ -1,6 +1,7 @@
-import { dotted, ms, tokenCount } from "~/format.ts";
+import { audioLength, dotted, ms, size, tokenCount } from "~/format.ts";
 import { covered } from "~/tabs/covered.ts";
-import type { AiSpan, AiUsage, DebugRecord } from "~/types/record.ts";
+import { aiMediaKinds } from "~/tabs/kinds.ts";
+import type { AiDetails, AiSpan, AiUsage, DebugRecord } from "~/types/record.ts";
 
 export type AiKind = "agent" | "model" | "tool";
 
@@ -25,6 +26,9 @@ export const aiKind = (span: AiSpan): AiKind =>
   span.kind === "agent" || span.kind === "tool" ? span.kind : "model";
 
 export const aiMedia = (span: AiSpan): boolean => !["agent", "model", "tool"].includes(span.kind);
+
+export const aiMediaKind = (kind: string | undefined): keyof typeof aiMediaKinds | undefined =>
+  kind !== undefined && kind in aiMediaKinds ? (kind as keyof typeof aiMediaKinds) : undefined;
 
 export const totalTokens = (usage: AiUsage | null | undefined): number =>
   usage ? usage.input_tokens + usage.output_tokens : 0;
@@ -56,6 +60,23 @@ export function aiFinish(spans: AiSpan[], index: number): string | null | undefi
 
 const present = (value: unknown): boolean => value !== null && value !== undefined && value !== "";
 
+export function aiDetails(details: AiDetails | null | undefined): [string, string | number][] {
+  if (!details) return [];
+  const rows: [string, string | number | null | undefined][] = [
+    ["Inputs", details.inputs],
+    ["Dimensions", details.dimensions],
+    ["Cached inputs", details.cache_hits],
+    ["Not cached", details.cache_hits == null ? null : details.cache_misses],
+    ["Questions", details.questions],
+    ["Images", details.images],
+    ["Format", details.mime_type],
+    ["Size", details.bytes == null ? null : size(details.bytes)],
+    ["Segments", details.segments],
+    ["Audio length", details.audio_seconds == null ? null : audioLength(details.audio_seconds)],
+  ];
+  return rows.filter((row): row is [string, string | number] => present(row[1]));
+}
+
 function aiParams(
   span: AiSpan,
   usage: AiUsage | null | undefined,
@@ -68,6 +89,7 @@ function aiParams(
     ["Output tokens", usage?.output_tokens],
     ["Cached tokens", usage?.cached_tokens || null],
     ["Reasoning tokens", usage?.reasoning_tokens || null],
+    ...aiDetails(span.details),
     ["Finish reason", finish],
     ["Failover", (span.failovers ?? []).join("; ")],
     ["Waiting for approval", (span.approvals ?? []).join(", ")],
@@ -130,6 +152,7 @@ export function aiEntryFacts(spans: AiSpan[], index: number): [string, string | 
     ["Output", usage?.output_tokens],
     ["Cached", usage?.cached_tokens || null],
     ["Reasoning", usage?.reasoning_tokens || null],
+    ...aiDetails(span.details),
     ["Finish", aiFinish(spans, index)],
     ["Called by tool", caller?.name],
     ["Failover", (span.failovers ?? []).join("; ") || null],

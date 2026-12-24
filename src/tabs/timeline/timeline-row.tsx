@@ -1,6 +1,7 @@
 import { useMemo } from "preact/hooks";
 import { ms, statusClass, tokenCount } from "~/format.ts";
-import { timelineKinds } from "~/tabs/kinds.ts";
+import { aiMediaKind } from "~/tabs/ai/ai-spans.ts";
+import { aiMediaKinds, timelineKinds } from "~/tabs/kinds.ts";
 import { useExternal, type External } from "~/tabs/timeline/external.ts";
 import { percent, selfTime, type FlatRow } from "~/tabs/timeline/tree.ts";
 import { classes } from "~/ui/classes.ts";
@@ -24,8 +25,12 @@ export function TimelineRow({ row, total, slowest, inLabel }: Props) {
   const start = (item.start_ms / total) * 100;
   const width = (item.duration_ms / total) * 100;
   const duration = ms(item.duration_ms);
-  const iconName =
-    item.kind === "request" ? item.label : timelineKinds[item.kind as keyof typeof timelineKinds];
+  const mediaKind = aiMediaKind(item.ai);
+  const iconName = mediaKind
+    ? aiMediaKinds[mediaKind]
+    : item.kind === "request"
+      ? item.label
+      : timelineKinds[item.kind as keyof typeof timelineKinds];
 
   const time = (
     <span class="dbb-tl-time">
@@ -67,7 +72,7 @@ export function TimelineRow({ row, total, slowest, inLabel }: Props) {
             )}
           </span>
         </span>
-        <KindIcon kind={item.kind} name={iconName ?? item.label} />
+        <KindIcon kind={item.kind} icon={mediaKind} name={iconName ?? item.label} />
         {item.chips && (
           <>
             <span class="dbb-tl-chip">{item.chips.method}</span>

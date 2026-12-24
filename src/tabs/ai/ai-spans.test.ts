@@ -2,12 +2,14 @@ import { describe, expect, test } from "vite-plus/test";
 
 import { aSpan, aUsage } from "~/testing/ai.ts";
 import {
+  aiDetails,
   aiDuration,
   aiEntryFacts,
   aiFinish,
   aiItems,
   aiKind,
   aiMedia,
+  aiMediaKind,
   aiSummary,
   aiUsage,
   isEntry,
@@ -221,5 +223,78 @@ describe("the items for the Timeline", () => {
 
   test("a record without AI gives no items", () => {
     expect(aiItems({})).toEqual([]);
+  });
+});
+
+describe("AI details", () => {
+  test("embeddings show inputs, dimensions and cache counts", () => {
+    const details = { inputs: 12, dimensions: 1536, cache_hits: 9, cache_misses: 3 };
+
+    expect(aiDetails(details)).toEqual([
+      ["Inputs", 12],
+      ["Dimensions", 1536],
+      ["Cached inputs", 9],
+      ["Not cached", 3],
+    ]);
+  });
+
+  test("audio shows its format and a readable size", () => {
+    const details = { mime_type: "audio/mpeg", bytes: 184320 };
+
+    expect(aiDetails(details)).toEqual([
+      ["Format", "audio/mpeg"],
+      ["Size", "180 KB"],
+    ]);
+  });
+
+  test("a transcription shows its segments and a readable length", () => {
+    const details = { segments: 14, audio_seconds: 65 };
+
+    expect(aiDetails(details)).toEqual([
+      ["Segments", 14],
+      ["Audio length", "1m 05s"],
+    ]);
+  });
+
+  test("not cached stays out when the cache hits are unknown", () => {
+    const details = { inputs: 4, cache_misses: 4 };
+
+    expect(aiDetails(details)).toEqual([["Inputs", 4]]);
+  });
+
+  test.each([[null], [undefined], [{}]])("%j gives no rows", (details) => {
+    expect(aiDetails(details)).toEqual([]);
+  });
+
+  test("the entry facts of a classification include its questions", () => {
+    const spans = [aSpan({ kind: "classification", details: { questions: 3 } })];
+
+    expect(aiEntryFacts(spans, 0)).toEqual([["Questions", 3]]);
+  });
+
+  test("the timeline parameters of an image include its count", () => {
+    const [item] = aiItems({ ai: [aSpan({ kind: "image", details: { images: 2 } })] });
+
+    expect(item.params).toContainEqual(["Images", 2]);
+  });
+
+  test("a stored span without details still loads", () => {
+    const span = aSpan({ kind: "image" });
+    delete span.details;
+
+    expect(aiItems({ ai: [span] })[0].params.map(([label]) => label)).not.toContain("Images");
+  });
+
+  test.each([
+    ["embeddings", "embeddings"],
+    ["classification", "classification"],
+    ["image", "image"],
+    ["audio", "audio"],
+    ["transcription", "transcription"],
+    ["video", undefined],
+    ["model", undefined],
+    [undefined, undefined],
+  ])("%s has the media kind %s", (kind, expected) => {
+    expect(aiMediaKind(kind)).toBe(expected);
   });
 });
