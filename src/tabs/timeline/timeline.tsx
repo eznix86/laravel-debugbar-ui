@@ -70,6 +70,18 @@ export function TimelineTab({ record }: { record: DebugRecord }) {
   );
 
   useExternal(inLabel, (keys) => keys);
+  const names = dragging ?? saved;
+  const held = useRef<number | null>(null);
+  const holdTimeline = () => {
+    held.current = scroller.current && trackStart(scroller.current);
+  };
+
+  useLayoutEffect(() => {
+    const target = scroller.current;
+    if (target && held.current !== null) target.scrollLeft += trackStart(target) - held.current;
+    held.current = null;
+  }, [names]);
+
   const { axis, handle } = useTimelineLayout(scroller, model.total, inLabel);
 
   useLayoutEffect(() => {
@@ -94,7 +106,6 @@ export function TimelineTab({ record }: { record: DebugRecord }) {
     store.setZoom(next);
   };
 
-  const names = dragging ?? saved;
   const style = `--dbb-tl-zoom:${zoom};--dbb-tl-tick:${axis.step}%;${names ? `--dbb-tl-drag:${names}px;` : ""}`;
 
   const hideTip = () => tip.set(null);
@@ -177,12 +188,17 @@ export function TimelineTab({ record }: { record: DebugRecord }) {
           <NamesHandle
             measure={handle}
             width={() => namesWidth(scroller.current)}
-            onDrag={(width) => setDragging(clampNames(width, handle.max))}
+            onDrag={(width) => {
+              holdTimeline();
+              setDragging(clampNames(width, handle));
+            }}
             onCommit={(width) => {
+              holdTimeline();
               setDragging(null);
-              store.setTimelineNames(clampNames(width, handle.max));
+              store.setTimelineNames(clampNames(width, handle));
             }}
             onReset={() => {
+              holdTimeline();
               setDragging(null);
               store.setTimelineNames(null);
             }}
@@ -210,8 +226,13 @@ export function TimelineTab({ record }: { record: DebugRecord }) {
   );
 }
 
+const trackOf = (scroller: HTMLElement) =>
+  (scroller.querySelector(".dbb-tl-track") as HTMLElement).getBoundingClientRect();
+
+const trackStart = (scroller: HTMLElement): number =>
+  trackOf(scroller).left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
+
 function visibleTrack(scroller: HTMLElement) {
-  const track = (scroller.querySelector(".dbb-tl-track") as HTMLElement).getBoundingClientRect();
-  const start = track.left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
-  return { width: track.width, visible: Math.min(track.width, scroller.clientWidth - start) };
+  const { width } = trackOf(scroller);
+  return { width, visible: Math.min(width, scroller.clientWidth - trackStart(scroller)) };
 }

@@ -10,7 +10,7 @@ async function show(width = 200) {
   const calls: Calls = { drag: [], commit: [], reset: 0 };
   const screen = await render(
     <NamesHandle
-      measure={{ height: 300, now: width, max: 500 }}
+      measure={{ height: 300, now: width, min: 180, max: 500 }}
       width={() => width}
       onDrag={(value) => calls.drag.push(value)}
       onCommit={(value) => calls.commit.push(value)}
@@ -26,7 +26,7 @@ describe("the handle of the name column", () => {
     const { handle } = await show(240);
 
     await expect.element(handle).toHaveAttribute("aria-valuenow", "240");
-    await expect.element(handle).toHaveAttribute("aria-valuemin", "160");
+    await expect.element(handle).toHaveAttribute("aria-valuemin", "180");
     await expect.element(handle).toHaveAttribute("aria-valuemax", "500");
   });
 
@@ -40,7 +40,7 @@ describe("the handle of the name column", () => {
     ["{ArrowRight}", 216],
     ["{ArrowLeft}", 184],
     ["{Shift>}{ArrowRight}{/Shift}", 264],
-    ["{Home}", 160],
+    ["{Home}", 180],
     ["{End}", 500],
   ])("the key %s asks for a width of %i", async (keys, width) => {
     const { calls, handle } = await show(200);

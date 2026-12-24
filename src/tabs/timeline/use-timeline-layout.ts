@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { namesMax } from "~/tabs/timeline/layout-math.ts";
+import { namesMax, namesMin } from "~/tabs/timeline/layout-math.ts";
 import { placementOf, shiftTicks } from "~/tabs/timeline/measure-timeline.ts";
 import { axisTicks, type Axis } from "~/tabs/timeline/ticks.ts";
 import type { External } from "~/tabs/timeline/external.ts";
@@ -12,7 +12,7 @@ const sameSet = (a: ReadonlySet<string>, b: ReadonlySet<string>): boolean =>
   a.size === b.size && [...a].every((key) => b.has(key));
 
 const sameHandle = (a: HandleMeasure, b: HandleMeasure): boolean =>
-  a.height === b.height && a.now === b.now && a.max === b.max;
+  a.height === b.height && a.now === b.now && a.min === b.min && a.max === b.max;
 
 export const namesWidth = (scroller: HTMLElement | null): number =>
   scroller?.querySelector(".dbb-tl-axis .dbb-tl-label")?.getBoundingClientRect().width ?? 160;
@@ -23,7 +23,7 @@ export function useTimelineLayout(
   inLabel: External<ReadonlySet<string>>,
 ) {
   const [axis, setAxis] = useState<Axis>({ ticks: [], step: 25 });
-  const [handle, setHandle] = useState<HandleMeasure>({ height: 0, now: 160, max: 160 });
+  const [handle, setHandle] = useState<HandleMeasure>({ height: 0, now: 160, min: 160, max: 160 });
   const place = useRef(() => {});
 
   place.current = () => {
@@ -42,10 +42,13 @@ export function useTimelineLayout(
       return;
     }
     placement.apply();
+    const timeline = target.parentElement?.getBoundingClientRect().width ?? 0;
+    const widest = parseFloat(getComputedStyle(target).getPropertyValue("--dbb-tl-names-max"));
     const measure = {
       height: target.scrollHeight,
       now: Math.round(namesWidth(target)),
-      max: namesMax(target.parentElement?.getBoundingClientRect().width ?? 0),
+      min: namesMin(timeline, widest || Infinity),
+      max: namesMax(timeline),
     };
     if (!sameHandle(handle, measure)) setHandle(measure);
   };

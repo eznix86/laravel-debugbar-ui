@@ -1,7 +1,7 @@
 import { useRef } from "preact/hooks";
 import { keyNames } from "~/tabs/timeline/layout-math.ts";
 
-export type HandleMeasure = { height: number; now: number; max: number };
+export type HandleMeasure = { height: number; now: number; min: number; max: number };
 
 type Props = {
   measure: HandleMeasure;
@@ -21,7 +21,7 @@ export function NamesHandle({ measure, width, onDrag, onCommit, onReset }: Props
         role="separator"
         aria-orientation="vertical"
         aria-label="Name column width"
-        aria-valuemin={160}
+        aria-valuemin={measure.min}
         aria-valuemax={measure.max}
         aria-valuenow={measure.now}
         tabIndex={0}
@@ -53,7 +53,7 @@ export function NamesHandle({ measure, width, onDrag, onCommit, onReset }: Props
         }}
         onDblClick={onReset}
         onKeyDown={(event) => {
-          const next = keyNames(event.key, width(), measure.max, event.shiftKey);
+          const next = keyNames(event.key, width(), measure, event.shiftKey);
           if (next === null) return;
           event.preventDefault();
           onCommit(next);
