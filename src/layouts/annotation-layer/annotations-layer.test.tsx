@@ -181,6 +181,20 @@ describe("picking an element", () => {
     expect(page.clicks).toEqual([]);
   });
 
+  test("the picking click never reaches a window listener the page added before picking", async () => {
+    const { bar, page } = await show();
+    const seen: string[] = [];
+    const listener = () => seen.push("click");
+    window.addEventListener("click", listener, true);
+    bar.annotations.setPicking(true);
+    await expect.poll(picking).toBe(true);
+
+    fire(page.title, "click");
+
+    window.removeEventListener("click", listener, true);
+    expect(seen).toEqual([]);
+  });
+
   test("a click inside the bar is left alone while picking", async () => {
     const { bar, page } = await show();
     bar.annotations.setPicking(true);

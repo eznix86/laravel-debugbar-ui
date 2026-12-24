@@ -130,7 +130,7 @@ export function TimelineTab({ record }: { record: DebugRecord }) {
     return () => body?.removeEventListener("scroll", hide);
   }, [tip]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = frame.current?.getRootNode();
     if (selectedRow === null || !root) return;
     const escape = (event: Event) => {

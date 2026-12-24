@@ -90,6 +90,17 @@ describe("the Timeline tab", () => {
     expect(store.state.timelineRow).toBeNull();
   });
 
+  test("Escape pressed right after a click clears the selected row", async () => {
+    const { screen, store } = await show();
+    const row = screen.getByText("Render").element().closest(".dbb-tl-row") as HTMLElement;
+    row.click();
+    for (let turn = 0; turn < 5; turn++) await Promise.resolve();
+
+    row.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+
+    expect(store.state.timelineRow).toBeNull();
+  });
+
   test("Enter on a focused row selects it", async () => {
     const { screen, store } = await show();
     const row = screen.getByText("Export").element().closest(".dbb-tl-row") as HTMLElement;
