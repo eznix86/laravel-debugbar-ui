@@ -785,6 +785,7 @@
 }
 
 #laravel-debugbar .dbb-tl-scroll {
+  --dbb-tl-start: 12px;
   --dbb-tl-names-max: 292px;
   --dbb-tl-names: clamp(
     160px,
@@ -804,8 +805,8 @@
   grid-template-columns: var(--dbb-tl-names) minmax(0, 1fr) 68px;
   align-items: stretch;
   width: calc(
-    var(--dbb-tl-names) + 68px + max(420px, 100cqw - var(--dbb-tl-names) - 68px) *
-      var(--dbb-tl-zoom)
+    var(--dbb-tl-names) + var(--dbb-tl-start) + 68px +
+      max(420px, 100cqw - var(--dbb-tl-names) - var(--dbb-tl-start) - 68px) * var(--dbb-tl-zoom)
   );
   border-bottom: 1px solid var(--dbb-rule);
   outline-offset: -2px;
@@ -1048,6 +1049,7 @@
 
 #laravel-debugbar .dbb-tl-track {
   position: relative;
+  margin-inline-start: var(--dbb-tl-start);
   display: flex;
   align-items: center;
   height: 28px;
