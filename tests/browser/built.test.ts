@@ -6,6 +6,16 @@ import { openBuilt } from "~tests/browser/open-built.ts";
 afterEach(closeAll);
 
 const fonts = ["font-family", "font-size", "font-weight", "color", "background-color"];
+const tableText = [
+  "color",
+  "font-size",
+  "font-weight",
+  "font-style",
+  "font-variant-numeric",
+  "line-height",
+  "white-space",
+  "text-align",
+];
 
 describe("the built bar", () => {
   test("starts without a page error", async () => {
@@ -51,5 +61,28 @@ describe("the built bar", () => {
     const styles = read(aggressive);
 
     expect(styles).toEqual(read(plain));
+  });
+
+  test("styles its tables the same on a page without a doctype", async () => {
+    const read = async (doctype: "standards" | "none") => {
+      const opened = await openBuilt({ doctype });
+      await opened.bar.getByRole("button", { name: "request", exact: true }).click();
+      await expect.poll(() => opened.root.querySelector(".dbb-table td")).not.toBeNull();
+      const tables = [".dbb-table", ".dbb-table th", ".dbb-table td"].map((selector) => {
+        const computed = opened.window.getComputedStyle(
+          opened.root.querySelector(selector) as Element,
+        );
+        return Object.fromEntries(tableText.map((name) => [name, computed.getPropertyValue(name)]));
+      });
+      const mode = opened.document.compatMode;
+      closeAll();
+      return { mode, tables };
+    };
+
+    const standards = await read("standards");
+    const quirks = await read("none");
+
+    expect([standards.mode, quirks.mode]).toEqual(["CSS1Compat", "BackCompat"]);
+    expect(quirks.tables).toEqual(standards.tables);
   });
 });
