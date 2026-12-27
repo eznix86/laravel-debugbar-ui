@@ -47,7 +47,7 @@ export function editorUrl(
 }
 
 export function sourceOf(location: string, options: SourceOptions): Source {
-  const match = /^(.+?)(?::(\d+))?$/.exec(location);
+  const match = /^(.+?)(?::(\d+))?(?::\d+)?$/.exec(location);
   if (!match) return { kind: "text", label: location };
   const [, file, found] = match;
   const line = found ?? "1";

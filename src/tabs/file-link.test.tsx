@@ -36,6 +36,14 @@ describe("a file link", () => {
       .toHaveAttribute("href", "vscode://file/app/src/orders.rs:57");
   });
 
+  test("a location with a column opens the editor at its line, not at its column", async () => {
+    const { screen } = await show("/app/src/orders.rs:57:5");
+
+    await expect
+      .element(screen.getByRole("link", { name: /orders\.rs:57/ }))
+      .toHaveAttribute("href", "vscode://file/app/src/orders.rs:57");
+  });
+
   test("the link names the editor in its title", async () => {
     const { screen } = await show("/app/src/orders.rs:57");
 
