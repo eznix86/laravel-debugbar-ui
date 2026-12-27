@@ -77,6 +77,8 @@ export type Environment = {
   environment?: string;
   debug?: boolean;
   url?: string;
+  locale?: string;
+  request_locale?: string;
 };
 
 export type RecordUser = { guest?: boolean; id?: string | number; column?: string };

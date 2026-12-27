@@ -57,6 +57,7 @@
     "guest": true
   },
   "environment": {
+    "locale": "en",
     "app_name": "Laravel",
     "debug": true,
     "environment": "local",

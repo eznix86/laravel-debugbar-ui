@@ -66,6 +66,7 @@
     "guest": true
   },
   "environment": {
+    "locale": "en",
     "url": "http://localhost:8001",
     "app_name": "Laravel",
     "debug": true,

@@ -137,4 +137,28 @@ describe("the Request tab", () => {
     expect(screen.container.querySelector("img")).toBeNull();
     await expect.element(screen.getByText("/<img src=x onerror=alert(1)>")).toBeVisible();
   });
+
+  test("shows the app locale and the request locale in their own rows", async () => {
+    const screen = await show({ environment: { locale: "en", request_locale: "fr" } });
+
+    await expect.element(cell(screen, "App locale")).toBeVisible();
+    await expect.element(screen.getByText("en", { exact: true })).toBeVisible();
+    await expect.element(cell(screen, "Request locale")).toBeVisible();
+    await expect.element(screen.getByText("fr", { exact: true })).toBeVisible();
+  });
+
+  test("a record with only the app locale has no Request locale row", async () => {
+    const screen = await show({ environment: { locale: "en" } });
+
+    await expect.element(cell(screen, "App locale")).toBeVisible();
+    await expect.element(cell(screen, "Request locale")).not.toBeInTheDocument();
+  });
+
+  test("a record with no locale has neither locale row", async () => {
+    const screen = await show({ environment: { app_name: "Shop" } });
+
+    await expect.element(cell(screen, "App")).toBeVisible();
+    await expect.element(cell(screen, "App locale")).not.toBeInTheDocument();
+    await expect.element(cell(screen, "Request locale")).not.toBeInTheDocument();
+  });
 });
