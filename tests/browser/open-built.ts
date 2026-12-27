@@ -10,12 +10,13 @@ export type BuiltOptions = {
   pointer?: "live" | "ignored";
   head?: string;
   body?: string;
+  doctype?: "standards" | "none";
 };
 
 export type OpenedBuilt = Opened & { window: Opened["window"] & { __violations: string[] } };
 
 export async function openBuilt(options: BuiltOptions = {}): Promise<OpenedBuilt> {
-  const { host = "plain", pointer = "live", head = "", body = "" } = options;
+  const { host = "plain", pointer = "live", head = "", body = "", doctype = "standards" } = options;
   localStorage.clear();
   const frame = document.createElement("iframe");
   frame.style.cssText = "position:fixed;top:0;left:0;width:1800px;height:900px;border:0";
@@ -26,7 +27,8 @@ export async function openBuilt(options: BuiltOptions = {}): Promise<OpenedBuilt
   const win = frame.contentWindow as OpenedBuilt["window"];
   win.fetch = createFakeApi("rust/orders", "ok", win.fetch.bind(win), location.origin);
   win.document.open();
-  win.document.write(`<!doctype html><html><head>
+  const prologue = doctype === "standards" ? "<!doctype html>" : "";
+  win.document.write(`${prologue}<html><head>
     ${head}
     <script>
       window.__errors = [];

@@ -374,6 +374,13 @@
   color: var(--dbb-muted);
 }
 
+#laravel-debugbar table {
+  font: inherit;
+  color: inherit;
+  white-space: inherit;
+  text-align: inherit;
+}
+
 #laravel-debugbar .dbb-table {
   width: 100%;
   border-collapse: collapse;
