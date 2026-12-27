@@ -66,6 +66,7 @@
     "guest": true
   },
   "environment": {
+    "locale": "en",
     "environment": "local",
     "go_version": "go1.27.0",
     "laravel_version": "0.5.0",

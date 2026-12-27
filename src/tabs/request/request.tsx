@@ -30,6 +30,8 @@ function Laravel({ record }: { record: DebugRecord }) {
         <Row name="App">{env.app_name ?? "-"}</Row>
         <Row name="Environment">{env.environment ?? "-"}</Row>
         <Row name="Debug">{env.debug ? "on" : "off"}</Row>
+        {env.locale && <Row name="App locale">{env.locale}</Row>}
+        {env.request_locale && <Row name="Request locale">{env.request_locale}</Row>}
         <Row name="URL">{env.url ?? "-"}</Row>
       </Table>
     </>
